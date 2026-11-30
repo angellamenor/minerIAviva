@@ -1,6 +1,6 @@
 /* MinerIA viva: guarda la app para que abra rápido y funcione sin conexión.
    Si cambias la app, sube el número de CACHE para que los dispositivos reciban la actualización. */
-const CACHE = "mineriaviva-v1";
+const CACHE = "mineriaviva-v2";
 const FILES = [
   "./", "./index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png",

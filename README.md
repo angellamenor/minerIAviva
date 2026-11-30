@@ -8,7 +8,7 @@ Abre `app/index.html`, busca `var CHATBOTS` (al principio del `<script>`) y pega
 
 ## Actualizar la app
 
-Cada vez que cambies algo dentro de `app/`, sube el número de `CACHE` en `app/sw.js` (por ejemplo, `mineriaviva-v2`) para que los móviles con la app instalada reciban la actualización.
+Cada vez que cambies algo dentro de `app/`, sube el número de `CACHE` en `app/sw.js` (ahora va por `mineriaviva-v2`) para que los móviles con la app instalada reciban la actualización.
 
 ## Archivos
 

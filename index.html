@@ -104,6 +104,11 @@ figcaption { font-size: 1rem; line-height: 1.45; color: var(--muted); max-width:
 figcaption b { font-weight: 500; color: var(--soft); }
 
 /* Inicio */
+.home-hero { display: grid; gap: 1.4rem; max-width: 900px; }
+.home-hero p { font-size: 1.45rem; line-height: 1.45; color: var(--soft); }
+.qr-mini { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--sans); font-size: .78rem; letter-spacing: .04em; color: #b9b2a7; max-width: 15rem; }
+.qr-mini img { width: 76px; height: 76px; background: #fff; padding: 4px; image-rendering: pixelated; flex: none; }
+@media (max-width: 719px) { .qr-mini { display: none; } }
 .hero { display: grid; gap: clamp(1.6rem, 4vw, 2.6rem); }
 .hero-logo { width: min(100%, 860px); height: auto; display: block; margin-inline: auto; }
 .hero-logo-wrap { padding-block: clamp(.5rem, 3vw, 2rem) clamp(.5rem, 2vw, 1rem); border-bottom: 2px solid var(--ink); }
@@ -154,11 +159,6 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .rows h3 { font-size: 1.25rem; }
 .rows p { color: var(--soft); }
 
-/* Al pie de cada página */
-.closing { margin-top: clamp(3.5rem, 7vw, 5.5rem); border-top: 2px solid var(--ink); }
-.closing .wrap { padding-block: clamp(2.2rem, 5vw, 3.2rem); display: grid; gap: 1.4rem; }
-@media (min-width: 860px) { .closing .wrap { grid-template-columns: 1fr auto; align-items: end; } }
-.closing p { font-size: 1.5rem; line-height: 1.4; font-style: italic; max-width: 40ch; }
 
 /* Qué es */
 .chat { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding-block: 1.2rem; display: grid; gap: .9rem; }
@@ -223,61 +223,26 @@ footer.site a:hover { color: var(--ink); }
       <a href="#que-es" data-go="que-es">¿Qué es?</a>
       <a href="#quienes" data-go="quienes">¿Quiénes somos?</a>
       <a href="#participa" data-go="participa">¿Cómo participar?</a>
-      <a href="#materiales" data-go="materiales">Materiales</a>
-      <a href="#unete" data-go="unete" class="join">¿Te animas?</a>
-      <a href="#app" data-go="app" class="app-pill"><span class="bulb" aria-hidden="true"></span>La app</a>
+      <a href="#contacto" data-go="contacto">Contacto</a>
+      <a href="app/" class="app-pill"><span class="bulb" aria-hidden="true"></span>Descarga App</a>
     </nav>
   </div>
 </header>
 
 <main>
   <!-- INICIO -->
-  <section class="view" data-view="inicio" data-closing="none" aria-labelledby="h-inicio">
+  <section class="view" data-view="inicio" aria-label="Inicio">
     <div class="wrap">
-      <div class="hero">
-        <h1 id="h-inicio" class="sr">MinerIA viva. Para que la historia no se convierta en leyenda.</h1>
-        <div class="hero-logo-wrap"><img class="hero-logo" src="img/logo.svg" alt="MinerIA viva. Para que la historia no se convierta en leyenda." width="3160" height="1320"></div>
-        <div class="hero-text">
-          <p>Detrás de cada historia de la mina hubo alguien que bajó al pozo de madrugada, una familia que esperaba su regreso y una cuadrilla que aprendió a cuidarse en la oscuridad. Cuando sus protagonistas se van, una parte de nuestra memoria corre el riesgo de desaparecer con ellos.</p>
-          <p>MinerIA&nbsp;viva nace para preservar ese legado, escuchar sus testimonios y, gracias a la inteligencia artificial, hacer perdurar la voz de quienes vivieron la mina en primera persona. Para que nuestros alumnos puedan escuchar sus historias, hacerles preguntas y descubrir que, detrás de cada recuerdo, hay una vida que merece no ser olvidada.</p>
-          <div class="btns">
-            <a class="btn dark" href="#que-es" data-go="que-es">Conocer el proyecto</a>
-            <a class="btn" href="#participa" data-go="participa">Quiero participar</a>
-          </div>
+      <div class="home-hero">
+        <h1>Para que la historia no se convierta en leyenda.</h1>
+        <p>Detrás de cada historia de la mina hubo alguien que bajó al pozo de madrugada, una familia que esperaba su regreso y una cuadrilla que aprendió a cuidarse en la oscuridad. Cuando sus protagonistas se van, una parte de nuestra memoria corre el riesgo de desaparecer con ellos.</p>
+        <p>MinerIA&nbsp;Viva nace para preservar ese legado, escuchar sus testimonios y, gracias a la inteligencia artificial, hacer perdurar la voz de quienes vivieron la mina en primera persona. Para que nuestros alumnos puedan escuchar sus historias, hacerles preguntas y descubrir que, detrás de cada recuerdo, hay una vida que merece no ser olvidada.</p>
+        <div class="btns">
+          <a class="btn dark" href="#que-es" data-go="que-es">Conocer el proyecto</a>
+          <a class="btn" href="#participa" data-go="participa">Quiero participar</a>
         </div>
       </div>
-    </div>
-
-    <!-- Bloque llamativo de la app -->
-    <section class="mine" aria-labelledby="h-app-band" style="margin-top:clamp(3rem,7vw,5rem)">
-      <div class="wrap">
-        <div class="copy">
-          <p class="kicker">Nueva · App gratuita</p>
-          <h2 id="h-app-band">Habla con la memoria de la mina. Y ayúdanos a darle voz.</h2>
-          <p class="big">La app de MinerIA&nbsp;viva funciona en el móvil y en el ordenador. Se instala desde esta web en un momento, sin tiendas de aplicaciones.</p>
-          <div class="modes">
-            <div class="mode"><h3><span>01</span>Probar</h3><p>Conversa con los chatbots que ya hablan desde testimonios reales.</p></div>
-            <div class="mode"><h3><span>02</span>Colaborar</h3><p>Crea tu propio chatbot paso a paso, con tu clase o por tu cuenta.</p></div>
-          </div>
-          <div class="btns" style="margin-top:.4rem">
-            <a class="btn lamp big" href="app/">Descargar la app</a>
-            <a class="btn ghost-light big" href="#app" data-go="app">Cómo funciona</a>
-          </div>
-          <p class="dl-note">Android, iPhone, Windows y Mac · Sin registro</p>
-        </div>
-        <a class="phone" href="app/" aria-label="Abrir la app de MinerIA viva">
-          <span class="scr">
-            <img src="img/logo-sin-lema-blanco.svg" alt="" width="200" height="62">
-            <span class="pbtn on">Probar <i>›</i></span>
-            <span class="pbtn">Colaborar <i>›</i></span>
-            <span class="ptag">PARA QUE LA HISTORIA NO SE CONVIERTA EN LEYENDA</span>
-          </span>
-        </a>
-      </div>
-    </section>
-
-    <div class="wrap" style="margin-block:clamp(3rem,7vw,5rem)">
-      <figure><img src="img/mineros-puertollano.jpg" alt="Fotografía antigua de una cuadrilla de mineros con cascos, lámparas y palas, con la cara manchada de carbón." width="880" height="495" loading="lazy"><figcaption><b>Mineros de Puertollano.</b> Trabajadores de la minería del carbón en la cuenca minera de Puertollano. Fecha y autoría pendientes de confirmar. Fuente: <a href="https://www.puertollano.es/151-anos-de-mineria-de-puertollano-en-una-exposicion-fotografica-en-el-museo-etnologico/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a>.</figcaption></figure>
+      <figure style="margin-bottom:clamp(3rem,7vw,5rem)"><img src="img/mineros-puertollano.jpg" alt="Fotografía antigua de una cuadrilla de mineros con cascos, lámparas y palas, con la cara manchada de carbón." width="880" height="495" loading="lazy"><figcaption><b>Mineros de Puertollano.</b> Trabajadores de la minería del carbón en la cuenca minera de Puertollano. Fecha y autoría pendientes de confirmar. Fuente: <a href="https://www.puertollano.es/151-anos-de-mineria-de-puertollano-en-una-exposicion-fotografica-en-el-museo-etnologico/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a>.</figcaption></figure>
     </div>
   </section>
 
@@ -322,7 +287,7 @@ footer.site a:hover { color: var(--ink); }
 
       <div style="display:grid;gap:1.4rem">
         <h2>Curso 2026/2027</h2>
-        <p class="big">Estás a tiempo de sumarte. <a href="#unete" data-go="unete">Escríbenos</a> y te incorporamos este mismo curso. Este es el calendario aproximado:</p>
+        <p class="big">Estás a tiempo de sumarte. <a href="#contacto" data-go="contacto">Escríbenos</a> y te incorporamos este mismo curso. Este es el calendario aproximado:</p>
         <ul class="rows">
           <li><h3>Diciembre</h3><p>Arrancamos, y nos encontramos en el Día del Minero para compartir los primeros testimonios.</p></li>
           <li><h3>Diciembre a abril</h3><p>Cada centro recoge historias, crea chatbots y los lleva a clase.</p></li>
@@ -333,7 +298,7 @@ footer.site a:hover { color: var(--ink); }
   </section>
 
   <!-- QUIÉNES -->
-  <section class="view" data-view="quienes" data-closing="¿Quieres que tu centro educativo sea parte también? Escríbenos." aria-labelledby="h-quienes" hidden>
+  <section class="view" data-view="quienes" aria-labelledby="h-quienes" hidden>
     <div class="wrap">
       <div class="intro">
         <p class="label">Quiénes somos</p>
@@ -368,15 +333,43 @@ footer.site a:hover { color: var(--ink); }
     </div>
   </section>
 
-  <!-- PARTICIPA -->
-  <section class="view" data-view="participa" data-closing="¿Te hemos convencido ya? Escríbenos y te contamos cómo empezar." aria-labelledby="h-part" hidden>
+  <!-- PARTICIPA (incluye la app y los materiales) -->
+  <section class="view" data-view="participa" aria-labelledby="h-part" hidden>
     <div class="wrap">
       <div class="intro">
         <p class="label">Participa</p>
         <h1 id="h-part">¿Cómo participar?</h1>
         <p>En la mina nadie trabajaba solo. Aquí tampoco. Elige tu forma de sumarte, o varias.</p>
       </div>
+    </div>
 
+    <section class="mine" id="la-app" aria-labelledby="h-app" style="margin-block:clamp(2.5rem,6vw,4rem)">
+      <div class="wrap">
+        <div class="copy">
+          <p class="kicker">La app de MinerIA&nbsp;viva</p>
+          <h2 id="h-app">Prueba los chatbots y crea el tuyo</h2>
+          <p class="big">Gratis, en el móvil o en el ordenador. Se instala desde esta web, sin tiendas de aplicaciones.</p>
+          <div class="modes">
+            <div class="mode"><h3><span>01</span>Probar</h3><p>Conversa con los chatbots y valóralos con una rúbrica.</p></div>
+            <div class="mode"><h3><span>02</span>Colaborar</h3><p>Crea tu chatbot en cuatro pasos: crea, afina, prueba y evalúa.</p></div>
+          </div>
+          <div class="btns" style="margin-top:.4rem;align-items:center">
+            <a class="btn lamp big" href="app/">Descarga App</a>
+            <span class="qr-mini"><img src="img/qr-app.svg" alt="Código QR de la app" width="76" height="76"><span>¿En el ordenador? Escanéalo con el móvil.</span></span>
+          </div>
+        </div>
+        <a class="phone" href="app/" aria-label="Abrir la app de MinerIA viva">
+          <span class="scr">
+            <img src="img/logo-sin-lema-blanco.svg" alt="" width="200" height="62">
+            <span class="pbtn on">Probar <i>›</i></span>
+            <span class="pbtn">Colaborar <i>›</i></span>
+            <span class="ptag">PARA QUE LA HISTORIA NO SE CONVIERTA EN LEYENDA</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <div class="wrap" style="display:grid;gap:clamp(2.8rem,6vw,4.5rem)">
       <article class="role">
         <div class="side"><h2>Aportar información</h2><p class="feel">Lo que viviste, o lo que te contaron en casa, merece quedarse.</p></div>
         <div class="body">
@@ -407,103 +400,35 @@ footer.site a:hover { color: var(--ink); }
           <a class="applink" href="app/#probar">Pruébalos y puntúalos en la app</a>
         </div>
       </article>
-    </div>
-  </section>
 
-  <!-- MATERIALES -->
-  <section class="view" data-view="materiales" data-closing="¿Te hemos convencido ya? Escríbenos y te contamos cómo empezar." aria-labelledby="h-mat" hidden>
-    <div class="wrap">
-      <div class="intro">
+      <div id="materiales" style="display:grid;gap:1.4rem;border-top:2px solid var(--ink);padding-top:1.6rem;scroll-margin-top:110px">
         <p class="label">Materiales</p>
-        <h1 id="h-mat">Materiales</h1>
-        <p>Lo que vamos reuniendo, para que cualquier docente pueda llevar MinerIA&nbsp;viva a su clase.</p>
-      </div>
-
-      <div style="display:grid;gap:1.4rem">
-        <h2>Testimonios</h2>
+        <h2>Empápate de la historia</h2>
+        <p class="big">Antes de crear un chatbot, escucha a quienes vivieron la mina. Aquí reunimos los testimonios y la guía.</p>
+        <h3>Testimonios</h3>
         <p class="big">Las experiencias reales son la materia prima de los chatbots. Cada recuerdo que nos llega ayuda a que una voz siga hablando.</p>
         <p class="soft">Aquí irán apareciendo los testimonios que recojamos.</p>
         <figure>
           <iframe class="yt" src="https://www.youtube-nocookie.com/embed/YKzgkGAaEOw?rel=0" title="«Recuerdos». Corto documental en homenaje a los mineros" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
           <figcaption><b>«Recuerdos». Corto documental en homenaje a los mineros.</b> José Antonio Cuadrado Recuero, 2026.</figcaption>
         </figure>
-        <p class="big">¿Tienes familiares mineros? ¿Una entrevista, un vídeo, un recuerdo escrito? <a href="#unete" data-go="unete">Envíanoslo</a> y lo sumamos.</p>
+        <p class="big">¿Tienes familiares mineros? ¿Una entrevista, un vídeo, un recuerdo escrito? <a href="#contacto" data-go="contacto">Envíanoslo</a> y lo sumamos.</p>
       </div>
 
-      <div style="display:grid;gap:1.1rem;border-top:2px solid var(--ink);padding-top:1.6rem">
-        <h2>Tutoriales IA</h2>
-        <p class="big">Vamos a crear chatbots con IA basados en testimonios 100 % reales. Los iremos subiendo a esta misma web para que cualquiera pueda hablar con ellos.</p>
-        <div style="display:grid;gap:.5rem;margin-top:.6rem">
-          <h3>La app de MinerIA&nbsp;viva</h3>
-          <p class="soft">Te guía en cuatro pasos para crear tu chatbot, darle memoria capa a capa y evaluarlo con una rúbrica. <a href="#app" data-go="app">Ver la app</a>.</p>
-        </div>
-        <div style="display:grid;gap:.5rem;margin-top:.6rem">
-          <h3>Guía «Dar voz a la memoria»</h3>
-          <p class="soft">Paso a paso, de cero a un chatbot que cualquiera puede usar. No hacen falta conocimientos informáticos: con que sepas enviar un correo electrónico, sabrás crear un chatbot.</p>
-        </div>
+        <h3 style="margin-top:1rem">Guía «Dar voz a la memoria»</h3>
+        <p class="soft">Paso a paso, de cero a un chatbot que cualquiera puede usar. No hacen falta conocimientos informáticos.</p>
         <iframe class="pdf" src="guia-chatbots-mineria-viva.pdf#view=FitH" title="Guía Dar voz a la memoria: cómo crear chatbots de MinerIA viva" loading="lazy"></iframe>
         <div class="btns"><a class="btn dark" href="guia-chatbots-mineria-viva.pdf" download>Descargar la guía (PDF)</a></div>
       </div>
     </div>
   </section>
 
-  <!-- LA APP -->
-  <section class="view" data-view="app" data-closing="¿Has creado un chatbot? Escríbenos y lo sumamos a la app." aria-labelledby="h-app" hidden>
-    <div class="wrap">
-      <div class="intro">
-        <p class="label">La app</p>
-        <h1 id="h-app">La memoria de la mina, en tu bolsillo</h1>
-        <p>Una aplicación sencilla y gratuita para conversar con los chatbots de MinerIA&nbsp;viva y para crear los tuyos. Funciona en el móvil y en el ordenador.</p>
-        <div class="btns"><a class="btn lamp big" href="app/">Descargar la app</a><a class="btn big" href="app/#web">Usarla en el navegador</a></div>
-      </div>
-
-      <div class="qr">
-        <img src="img/qr-app.svg" alt="Código QR para abrir la app de MinerIA viva" width="132" height="132">
-        <div style="display:grid;gap:.35rem">
-          <h3>¿Estás en el ordenador?</h3>
-          <p class="soft">Escanea el código con el móvil para abrir la app allí. También puedes proyectarlo en clase para que tu alumnado la instale. Dirección: <b style="font-weight:500">mineriaviva.com/app</b></p>
-        </div>
-      </div>
-
-      <article class="feature">
-        <div class="side" style="display:grid;gap:.6rem;align-content:start"><p class="label">01</p><h2>Probar</h2></div>
-        <div style="display:grid;gap:.9rem">
-          <p class="big">Conversa con los chatbots que ya están en marcha. Cada uno habla desde testimonios reales de la minería de Puertollano.</p>
-          <p class="soft">La app te propone preguntas para empezar y una rúbrica para valorar si el chatbot es fiel, cercano y respetuoso. Ideal para el papel de validador.</p>
-        </div>
-      </article>
-
-      <article class="feature">
-        <div class="side" style="display:grid;gap:.6rem;align-content:start"><p class="label">02</p><h2>Colaborar</h2></div>
-        <div style="display:grid;gap:.9rem">
-          <p class="big">Crea tu propio chatbot en cuatro pasos, sin saber informática.</p>
-          <ol>
-            <li><b style="font-weight:500;color:var(--ink)">Crea.</b> Monta en PartyRock un chatbot con una sola frase. Funcionará… mal. A propósito: así verás qué le falta.</li>
-            <li><b style="font-weight:500;color:var(--ink)">Afina.</b> Dale memoria capa a capa: quién es, cómo es, qué recuerda, cómo habla y para qué clase.</li>
-            <li><b style="font-weight:500;color:var(--ink)">Prueba.</b> Copia el prompt que te genera la app, pégalo en PartyRock y compara.</li>
-            <li><b style="font-weight:500;color:var(--ink)">Evalúa.</b> Revisión automática del prompt y una conversación de 5 minutos con rúbrica.</li>
-          </ol>
-        </div>
-      </article>
-
-      <div style="display:grid;gap:1.2rem">
-        <h2>Cómo instalarla</h2>
-        <div class="how">
-          <div><h3>Android</h3><p>Abre la app en Chrome y pulsa «Instalar». Si no aparece, menú ⋮ › «Instalar aplicación».</p></div>
-          <div><h3>iPhone y iPad</h3><p>Ábrela en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p></div>
-          <div><h3>Ordenador</h3><p>En Chrome o Edge, pulsa el icono de instalar en la barra de direcciones. También funciona sin instalar.</p></div>
-        </div>
-        <p class="small">Lo que escribes en la app se guarda solo en tu dispositivo.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- ÚNETE -->
-  <section class="view" data-view="unete" aria-labelledby="h-unete" hidden>
+  <section class="view" data-view="contacto" aria-labelledby="h-unete" hidden>
     <div class="wrap">
       <div class="intro">
-        <p class="label">Únete</p>
-        <h1 id="h-unete">¿Te animas?</h1>
+        <p class="label">Contacto</p>
+        <h1 id="h-unete">Contacto</h1>
         <p>Cada historia que recogemos es una lámpara más encendida. Escríbenos y te contamos cómo seguir.</p>
       </div>
 
@@ -529,19 +454,12 @@ footer.site a:hover { color: var(--ink); }
   </section>
 </main>
 
-<template id="closing-tpl">
-  <aside class="closing" aria-label="Participa">
-    <div class="wrap">
-      <p>¿Tienes familiares mineros? ¿Quieres trabajarlo con tus alumnos? Escríbenos.</p>
-      <div class="btns"><a class="btn dark" href="#unete" data-go="unete">Escríbenos</a></div>
-    </div>
-  </aside>
-</template>
+</main>
 
 <footer class="site">
   <div class="wrap">
     <img src="img/logo-sin-lema.svg" alt="MinerIA viva" width="110" height="34">
-    <nav aria-label="Pie"><a href="app/">La app</a><a href="#unete" data-go="unete">Contacto</a><span>Curso 2026-2027</span></nav>
+    <nav aria-label="Pie"><a href="app/">Descarga App</a><a href="#contacto" data-go="contacto">Contacto</a><span>Curso 2026-2027</span></nav>
   </div>
 </footer>
 
@@ -549,22 +467,19 @@ footer.site a:hover { color: var(--ink); }
   (function () {
     const views = [...document.querySelectorAll('.view')];
     const names = views.map(v => v.dataset.view);
-    const tpl = document.getElementById('closing-tpl');
-    views.forEach(v => {
-      if (v.dataset.view === 'unete' || v.dataset.closing === 'none') return;
-      const c = tpl.content.cloneNode(true);
-      if (v.dataset.closing) c.querySelector('p').textContent = v.dataset.closing;
-      v.appendChild(c);
-    });
-
+    // Direcciones antiguas o de la app que llevan a una parte de otra página
+    const ALIAS = { materiales: ['participa', 'materiales'], app: ['participa', 'la-app'], unete: ['contacto'] };
     function show(name, push) {
+      let anchor = null;
+      if (ALIAS[name]) { anchor = ALIAS[name][1] || null; name = ALIAS[name][0]; }
       if (!names.includes(name)) name = 'inicio';
       views.forEach(v => { v.hidden = v.dataset.view !== name; });
       document.querySelectorAll('.top nav a').forEach(a => {
         if (a.dataset.go === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
       });
       if (push) { try { history.pushState(null, '', '#' + name); } catch (e) {} }
-      window.scrollTo(0, 0);
+      const el = anchor && document.getElementById(anchor);
+      if (el) requestAnimationFrame(() => el.scrollIntoView()); else window.scrollTo(0, 0);
     }
     document.addEventListener('click', (e) => {
       const a = e.target.closest('[data-go]');
