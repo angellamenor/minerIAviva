@@ -35,16 +35,16 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.25rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--serif); font-size: 1.1rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--paper); }
 a { color: var(--ink); text-underline-offset: 4px; text-decoration-thickness: 2px; text-decoration-color: var(--lamp); }
 a:hover { color: var(--lamp-deep); }
 :focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
 p { margin: 0; max-width: 72ch; text-wrap: pretty; }
 h1, h2, h3 { font-family: var(--sans); font-weight: 500; margin: 0; line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; }
-h1 { font-size: clamp(2.1rem, 1.4rem + 3vw, 3.6rem); }
-h2 { font-size: clamp(1.75rem, 1.25rem + 2vw, 2.6rem); }
-h3 { font-size: 1.3rem; letter-spacing: -.005em; }
+h1 { font-size: clamp(1.8rem, 1.3rem + 2.2vw, 2.8rem); }
+h2 { font-size: clamp(1.45rem, 1.15rem + 1.3vw, 2.05rem); }
+h3 { font-size: 1.12rem; letter-spacing: -.005em; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .wrap { max-width: 1100px; margin: 0 auto; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
@@ -80,13 +80,13 @@ h3 { font-size: 1.3rem; letter-spacing: -.005em; }
 .view { padding-block: clamp(2.5rem, 6vw, 4.5rem) 0; }
 .view > .wrap { display: grid; gap: clamp(2.8rem, 6vw, 4.5rem); }
 .intro { display: grid; gap: 1.1rem; max-width: 900px; }
-.intro p { font-size: 1.45rem; line-height: 1.45; color: var(--soft); }
-.big { font-size: 1.45rem; line-height: 1.45; }
+.intro p { font-size: 1.22rem; line-height: 1.45; color: var(--soft); }
+.big { font-size: 1.22rem; line-height: 1.45; }
 .soft { color: var(--soft); }
-.small { font-size: 1.02rem; color: var(--muted); }
+.small { font-size: .95rem; color: var(--muted); }
 .label { font-family: var(--sans); font-size: .76rem; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
 
-.btn { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--sans); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: .9rem 1.4rem; border: 2px solid var(--ink); color: var(--ink); background: var(--paper); transition: background .2s, color .2s, border-color .2s; }
+.btn { display: inline-flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--sans); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; padding: .8rem 1.25rem; border: 2px solid var(--ink); color: var(--ink); background: var(--paper); transition: background .2s, color .2s, border-color .2s; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn.dark { background: var(--ink); color: var(--paper); }
 .btn.dark:hover { background: #000; border-color: var(--lamp); color: #fff; }
@@ -94,18 +94,18 @@ h3 { font-size: 1.3rem; letter-spacing: -.005em; }
 .btn.lamp:hover { background: #f3b14d; border-color: #f3b14d; color: var(--ink); }
 .btn.ghost-light { background: transparent; border-color: rgba(255,255,255,.55); color: #fff; }
 .btn.ghost-light:hover { background: #fff; color: var(--ink); border-color: #fff; }
-.btn.big { font-size: .95rem; padding: 1.05rem 1.7rem; }
+.btn.big { font-size: .85rem; padding: .95rem 1.5rem; }
 .btns { display: flex; flex-wrap: wrap; gap: .8rem; }
 
 /* Fotografías */
 figure { margin: 0; display: grid; gap: .6rem; }
 figure img { display: block; width: 100%; height: auto; filter: grayscale(.35) sepia(.12) contrast(1.05); }
-figcaption { font-size: 1rem; line-height: 1.45; color: var(--muted); max-width: 70ch; }
+figcaption { font-size: .92rem; line-height: 1.45; color: var(--muted); max-width: 70ch; }
 figcaption b { font-weight: 500; color: var(--soft); }
 
 /* Inicio */
 .home-hero { display: grid; gap: 1.4rem; max-width: 900px; }
-.home-hero p { font-size: 1.45rem; line-height: 1.45; color: var(--soft); }
+.home-hero p { font-size: 1.22rem; line-height: 1.45; color: var(--soft); }
 .qr-mini { display: inline-flex; align-items: center; gap: .8rem; font-family: var(--sans); font-size: .78rem; letter-spacing: .04em; color: #b9b2a7; max-width: 15rem; }
 .qr-mini img { width: 76px; height: 76px; background: #fff; padding: 4px; image-rendering: pixelated; flex: none; }
 @media (max-width: 719px) { .qr-mini { display: none; } }
@@ -129,7 +129,7 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .mine .wrap { position: relative; display: grid; gap: clamp(2rem, 5vw, 3.5rem); padding-block: clamp(2.8rem, 7vw, 5rem); }
 @media (min-width: 900px) { .mine .wrap { grid-template-columns: 1.15fr .85fr; align-items: center; } }
 .mine .kicker { color: var(--lamp); }
-.mine h2 { color: #fff; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem); }
+.mine h2 { color: #fff; font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); }
 .mine p { color: #cfc9bf; }
 .mine .copy { display: grid; gap: 1.2rem; }
 .modes { display: grid; gap: .9rem; margin-top: .4rem; }
@@ -137,7 +137,7 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .mode { border: 1px solid #34312d; padding: 1.1rem 1.2rem; display: grid; gap: .35rem; background: rgba(255,255,255,.02); }
 .mode h3 { color: #fff; font-size: 1.05rem; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: .6rem; }
 .mode h3 span { color: var(--lamp); font-size: .8rem; }
-.mode p { font-size: 1.08rem; line-height: 1.4; }
+.mode p { font-size: 1rem; line-height: 1.4; }
 .dl-note { font-family: var(--sans); font-size: .78rem; letter-spacing: .08em; color: #9d978d; }
 
 /* Teléfono de muestra */
@@ -156,7 +156,7 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .rows { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
 .rows > li { padding: 1.3rem 0; border-bottom: 1px solid var(--rule); display: grid; gap: .3rem 2.5rem; }
 @media (min-width: 760px) { .rows > li { grid-template-columns: 17rem 1fr; } }
-.rows h3 { font-size: 1.25rem; }
+.rows h3 { font-size: 1.08rem; }
 .rows p { color: var(--soft); }
 
 
@@ -164,14 +164,14 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .chat { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding-block: 1.2rem; display: grid; gap: .9rem; }
 .chat .q { color: var(--soft); }
 .chat .q::before { content: "—¿"; }
-.chat .a { font-style: italic; font-size: 1.35rem; padding-left: 1.2rem; border-left: 3px solid var(--lamp); }
+.chat .a { font-style: italic; font-size: 1.18rem; padding-left: 1.2rem; border-left: 3px solid var(--lamp); }
 
 /* Participar */
 .role { display: grid; gap: 1rem; padding-top: 1.6rem; border-top: 2px solid var(--ink); }
 @media (min-width: 860px) { .role { grid-template-columns: 17rem 1fr; gap: 2.5rem; } }
 .role > * { min-width: 0; }
 .role .side { display: grid; gap: .6rem; align-content: start; }
-.role .feel { font-style: italic; color: var(--soft); font-size: 1.3rem; line-height: 1.4; }
+.role .feel { font-style: italic; color: var(--soft); font-size: 1.15rem; line-height: 1.4; }
 .role .body { display: grid; gap: .9rem; align-content: start; }
 .role .aula { color: var(--soft); }
 .role .aula b { font-weight: 500; color: var(--ink); }
@@ -209,6 +209,42 @@ footer.site img { height: 34px; width: auto; display: block; }
 footer.site nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 footer.site a { color: var(--muted); text-decoration: none; }
 footer.site a:hover { color: var(--ink); }
+
+/* Materiales: repositorio */
+.repo { display: grid; gap: 1.3rem; border-top: 2px solid var(--ink); padding-top: 1.6rem; scroll-margin-top: 110px; }
+.repo-head { display: grid; gap: 1rem; }
+@media (min-width: 860px) { .repo-head { grid-template-columns: 1fr 18rem; align-items: end; } }
+.repo-search { font: inherit; font-size: 1rem; padding: .65rem .9rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); width: 100%; }
+.repo-search:focus { outline: none; box-shadow: 0 0 0 3px rgba(227,155,45,.45); }
+.repo-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
+.repo-filters button { font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: .5rem .85rem; border: 1.5px solid var(--rule); background: var(--paper); color: var(--soft); cursor: pointer; border-radius: 999px; }
+.repo-filters button:hover { border-color: var(--ink); color: var(--ink); }
+.repo-filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+.repo-filters button span { color: var(--lamp); margin-left: .35rem; }
+.repo-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.mat { border: 1.5px solid var(--ink); display: flex; flex-direction: column; background: var(--paper); transition: transform .2s, box-shadow .2s; }
+.mat:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+.mat-cover { aspect-ratio: 16 / 8; background: var(--night); color: #fff; position: relative; overflow: hidden; display: grid; place-items: center; }
+.mat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.4) brightness(.8); }
+.mat-cover svg { width: 46px; height: 46px; color: var(--lamp); }
+.mat-cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 0%, rgba(227,155,45,.3), transparent 55%); pointer-events: none; }
+.mat-tag { position: absolute; left: .7rem; top: .7rem; z-index: 1; font-family: var(--sans); font-size: .62rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; background: var(--lamp); color: var(--ink); padding: .3rem .55rem; }
+.mat-body { padding: 1rem 1.05rem 1.1rem; display: flex; flex-direction: column; gap: .45rem; flex: 1; }
+.mat-body h3 { font-size: 1.02rem; line-height: 1.25; }
+.mat-body p { font-size: .98rem; line-height: 1.4; color: var(--soft); }
+.mat-body .mat-meta { font-size: .68rem; line-height: 1.4; font-family: var(--sans); font-size: .7rem; letter-spacing: .06em; color: var(--muted); }
+.mat-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: auto; padding-top: .5rem; }
+.mat-actions .btn { padding: .55rem .9rem; font-size: .68rem; }
+.mat audio { width: 100%; margin-top: .3rem; }
+.mat.soon { border-style: dashed; border-color: #bdb7ae; }
+.mat.soon .mat-cover { background: #f4f1ec; color: var(--muted); }
+.mat.soon .mat-cover svg { color: #bdb7ae; }
+.mat.soon .mat-tag { background: #e3dfd8; color: var(--muted); }
+dialog.viewer { border: 0; padding: 0; width: min(960px, 94vw); background: #000; }
+dialog.viewer::backdrop { background: rgba(0,0,0,.8); }
+dialog.viewer iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+dialog.viewer .vbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem .9rem; color: #ddd; font-family: var(--sans); font-size: .8rem; }
+dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: none; border: 1px solid #555; color: #fff; padding: .4rem .8rem; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } .phone, .btn { transition: none; } }
 </style>
@@ -401,25 +437,20 @@ footer.site a:hover { color: var(--ink); }
         </div>
       </article>
 
-      <div id="materiales" style="display:grid;gap:1.4rem;border-top:2px solid var(--ink);padding-top:1.6rem;scroll-margin-top:110px">
-        <p class="label">Materiales</p>
-        <h2>Empápate de la historia</h2>
-        <p class="big">Antes de crear un chatbot, escucha a quienes vivieron la mina. Aquí reunimos los testimonios y la guía.</p>
-        <h3>Testimonios</h3>
-        <p class="big">Las experiencias reales son la materia prima de los chatbots. Cada recuerdo que nos llega ayuda a que una voz siga hablando.</p>
-        <p class="soft">Aquí irán apareciendo los testimonios que recojamos.</p>
-        <figure>
-          <iframe class="yt" src="https://www.youtube-nocookie.com/embed/YKzgkGAaEOw?rel=0" title="«Recuerdos». Corto documental en homenaje a los mineros" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-          <figcaption><b>«Recuerdos». Corto documental en homenaje a los mineros.</b> José Antonio Cuadrado Recuero, 2026.</figcaption>
-        </figure>
-        <p class="big">¿Tienes familiares mineros? ¿Una entrevista, un vídeo, un recuerdo escrito? <a href="#contacto" data-go="contacto">Envíanoslo</a> y lo sumamos.</p>
-      </div>
-
-        <h3 style="margin-top:1rem">Guía «Dar voz a la memoria»</h3>
-        <p class="soft">Paso a paso, de cero a un chatbot que cualquiera puede usar. No hacen falta conocimientos informáticos.</p>
-        <iframe class="pdf" src="guia-chatbots-mineria-viva.pdf#view=FitH" title="Guía Dar voz a la memoria: cómo crear chatbots de MinerIA viva" loading="lazy"></iframe>
-        <div class="btns"><a class="btn dark" href="guia-chatbots-mineria-viva.pdf" download>Descargar la guía (PDF)</a></div>
-      </div>
+      <section id="materiales" class="repo" aria-labelledby="h-mat">
+        <div class="repo-head">
+          <div style="display:grid;gap:.6rem">
+            <p class="label">Materiales</p>
+            <h2 id="h-mat">Empápate de la historia</h2>
+            <p class="soft">Testimonios, vídeos y guías para conocer la mina antes de darle voz. Lo iremos ampliando a lo largo del curso.</p>
+          </div>
+          <input type="search" id="repo-q" class="repo-search" placeholder="Buscar en los materiales…" aria-label="Buscar en los materiales">
+        </div>
+        <div class="repo-filters" role="group" aria-label="Filtrar por tipo" id="repo-filters"></div>
+        <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
+        <p class="small" id="repo-empty" hidden>No hay materiales con ese filtro todavía.</p>
+        <p class="soft">¿Tienes familiares mineros? ¿Una entrevista, un audio, un recuerdo escrito? <a href="#contacto" data-go="contacto">Envíanoslo</a> y lo sumamos.</p>
+      </section>
     </div>
   </section>
 
@@ -490,6 +521,85 @@ footer.site a:hover { color: var(--ink); }
     window.addEventListener('popstate', () => show(location.hash.slice(1), false));
     show(location.hash.slice(1), false);
   })();
+</script>
+<dialog class="viewer" id="viewer" aria-label="Reproductor"><div class="vbar"><span id="viewer-title"></span><button type="button" id="viewer-close">Cerrar</button></div><iframe id="viewer-frame" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></dialog>
+
+<script>
+/* =======================================================================
+   MATERIALES
+   Para añadir uno, copia un bloque y cámbialo. Tipos:
+     "testimonio-texto"  → archivo: "materiales/xxx.pdf" (o .txt, .docx)
+     "testimonio-audio"  → archivo: "materiales/xxx.mp3"  (se escucha aquí mismo)
+     "video"             → youtube: "ID del vídeo"         (se ve aquí mismo)
+     "guia"              → archivo: "xxx.pdf"
+   Campos opcionales: autor, fecha, duracion, imagen (portada).
+   ======================================================================= */
+const MATERIALES = [
+  { tipo: "video", titulo: "«Recuerdos»", descripcion: "Corto documental en homenaje a los mineros de Puertollano.", autor: "José Antonio Cuadrado Recuero", fecha: "2026", youtube: "YKzgkGAaEOw" },
+  { tipo: "guia", titulo: "Dar voz a la memoria", descripcion: "Guía paso a paso para crear un chatbot a partir de un testimonio. Sin conocimientos informáticos.", autor: "MinerIA viva", fecha: "2026", archivo: "guia-chatbots-mineria-viva.pdf" }
+];
+
+(function () {
+  const TIPOS = {
+    "testimonio-texto": { nombre: "Testimonios escritos", tag: "Testimonio · Texto", icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>' },
+    "testimonio-audio": { nombre: "Audios", tag: "Testimonio · Audio", icon: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>' },
+    "video": { nombre: "Vídeos", tag: "Vídeo", icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>' },
+    "guia": { nombre: "Guías", tag: "Guía", icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>' }
+  };
+  const ORDER = ["testimonio-texto", "testimonio-audio", "video", "guia"];
+  const grid = document.getElementById("repo-grid"), q = document.getElementById("repo-q"), filters = document.getElementById("repo-filters");
+  let filtro = "todos";
+  const ic = (t) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TIPOS[t].icon + '</svg>';
+  const esc = (t) => String(t || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+  function renderFilters() {
+    const count = (t) => MATERIALES.filter(m => t === "todos" || m.tipo === t).length;
+    filters.innerHTML = [["todos", "Todos"]].concat(ORDER.filter(t => count(t) > 0).map(t => [t, TIPOS[t].nombre])).map(([k, n]) =>
+      '<button type="button" data-f="' + k + '" aria-pressed="' + (k === filtro) + '">' + n + '<span>' + count(k) + '</span></button>').join("");
+  }
+  function card(m) {
+    const T = TIPOS[m.tipo]; if (!T) return "";
+    const cover = m.imagen ? '<img src="' + esc(m.imagen) + '" alt="" loading="lazy">' : (m.youtube ? '<img src="https://i.ytimg.com/vi/' + esc(m.youtube) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : ic(m.tipo));
+    const meta = [m.autor, m.fecha, m.duracion].filter(Boolean).map(esc).join(" · ");
+    let actions = "";
+    if (m.tipo === "video") actions = '<button type="button" class="btn dark" data-video="' + esc(m.youtube) + '" data-title="' + esc(m.titulo) + '">▶ Ver vídeo</button>';
+    else if (m.tipo === "testimonio-audio") actions = '<audio controls preload="none" src="' + esc(m.archivo) + '"></audio><a class="btn" href="' + esc(m.archivo) + '" download>Descargar</a>';
+    else actions = '<a class="btn dark" href="' + esc(m.archivo) + '" target="_blank" rel="noopener">' + (m.tipo === "guia" ? "Ver guía" : "Leer") + '</a><a class="btn" href="' + esc(m.archivo) + '" download>Descargar</a>';
+    return '<article class="mat"><div class="mat-cover"><span class="mat-tag">' + T.tag + '</span>' + cover + '</div>' +
+      '<div class="mat-body"><h3>' + esc(m.titulo) + '</h3>' + (meta ? '<p class="mat-meta">' + meta + '</p>' : "") +
+      '<p>' + esc(m.descripcion) + '</p><div class="mat-actions">' + actions + '</div></div></article>';
+  }
+  const SOON = '<article class="mat soon"><div class="mat-cover"><span class="mat-tag">Muy pronto</span>' + ic("testimonio-audio") + '</div><div class="mat-body"><h3>Testimonios en texto y audio</h3><p>Las voces de quienes vivieron la mina, tal y como nos las contaron.</p></div></article>';
+  function render() {
+    const words = norm(q.value).split(/\s+/).filter(Boolean);
+    const list = MATERIALES.filter(m => filtro === "todos" || m.tipo === filtro)
+      .filter(m => { const h = norm([m.titulo, m.descripcion, m.autor, TIPOS[m.tipo] && TIPOS[m.tipo].tag].join(" ")); return words.every(w => h.includes(w)); })
+      .sort((a, b) => ORDER.indexOf(a.tipo) - ORDER.indexOf(b.tipo));
+    const hasTestimonios = MATERIALES.some(m => m.tipo.startsWith("testimonio"));
+    const showSoon = !hasTestimonios && !words.length && (filtro === "todos" || filtro.startsWith("testimonio"));
+    grid.innerHTML = list.map(card).join("") + (showSoon ? SOON : "");
+    document.getElementById("repo-empty").hidden = list.length > 0 || showSoon;
+  }
+  filters.addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; renderFilters(); render(); });
+  q.addEventListener("input", render);
+
+  const dlg = document.getElementById("viewer"), frame = document.getElementById("viewer-frame");
+  grid.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-video]"); if (!b) return;
+    frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.video) + "?autoplay=1&rel=0";
+    document.getElementById("viewer-title").textContent = b.dataset.title;
+    if (dlg.showModal) dlg.showModal(); else window.open("https://www.youtube.com/watch?v=" + b.dataset.video, "_blank");
+  });
+  const closeV = () => { frame.src = "about:blank"; if (dlg.open) dlg.close(); };
+  document.getElementById("viewer-close").addEventListener("click", closeV);
+  dlg.addEventListener("close", () => { frame.src = "about:blank"; });
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) closeV(); });
+  // Al abrir un audio, se pausan los demás
+  grid.addEventListener("play", (e) => { grid.querySelectorAll("audio").forEach(a => { if (a !== e.target) a.pause(); }); }, true);
+
+  renderFilters(); render();
+})();
 </script>
 </body>
 </html>
