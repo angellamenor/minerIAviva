@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MinerIA viva · App</title>
+<meta name="description" content="App de MinerIA viva: conversa con los chatbots que hablan desde la memoria de la mina de Puertollano y crea el tuyo en cuatro pasos.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0f0f0f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MinerIA viva">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+/* La app es la galería de la mina: oscuro, con la luz ámbar de la lámpara guiando cada paso. */
+:root {
+  --bg: #0f0f0f;
+  --surface: #191817;
+  --surface2: #22201e;
+  --line: #2f2c29;
+  --ink: #f4f1ea;
+  --muted: #a39d93;
+  --lamp: #e39b2d;
+  --lamp-hi: #f5b84a;
+  --lamp-soft: rgba(227,155,45,.13);
+  --good: #6cc08b;
+  --mid: #e6b23c;
+  --bad: #e2685a;
+  --sans: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+  --serif: "EB Garamond", Garamond, Georgia, serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+html { overflow-x: hidden; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+.app { overflow-x: clip; max-width: 680px; margin: 0 auto; padding: env(safe-area-inset-top) 18px calc(96px + env(safe-area-inset-bottom)); }
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.15; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: 1.95rem; }
+h2 { font-size: 1.55rem; }
+h3 { font-size: 1.08rem; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--lamp-hi); }
+b { font-weight: 600; }
+.muted { color: var(--muted); }
+.small { font-size: .86rem; }
+.serif { font-family: var(--serif); font-size: 1.18rem; line-height: 1.45; }
+.kick { font-size: .7rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; color: var(--lamp); }
+.l { color: var(--lamp-hi); font-weight: 600; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+
+.view { display: none; flex-direction: column; gap: 18px; padding-top: 22px; }
+.view.active { display: flex; animation: fade .35s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.card.lit { border-color: rgba(227,155,45,.55); box-shadow: 0 0 0 1px rgba(227,155,45,.12), 0 12px 40px rgba(227,155,45,.06); }
+.note { background: var(--lamp-soft); border-radius: 14px; padding: 13px 15px; font-size: .95rem; }
+.note b { color: var(--lamp-hi); }
+.lst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+
+/* Botones */
+.btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { font: inherit; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid var(--lamp); border-radius: 999px; padding: 13px 22px; cursor: pointer; background: var(--lamp); color: #121212; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-align: center; transition: background .15s, transform .1s; }
+.btn:hover { background: var(--lamp-hi); border-color: var(--lamp-hi); }
+.btn:active { transform: translateY(1px); }
+.btn.alt { background: transparent; color: var(--lamp-hi); }
+.btn.alt:hover { background: var(--lamp-soft); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.wide { width: 100%; }
+.btn[aria-disabled="true"] { background: var(--surface2); border-color: var(--line); color: var(--muted); cursor: default; }
+.chip { font: inherit; font-size: .88rem; font-weight: 500; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); cursor: pointer; text-align: left; }
+.chip:hover { border-color: var(--lamp); }
+.chip.ghost { color: var(--muted); background: transparent; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.toast { color: var(--good); font-weight: 500; font-size: .88rem; min-height: 1.3em; }
+
+/* Inicio */
+.home-logo { padding: 0; border: 0; background: none; cursor: pointer; display: block; width: 100%; color: var(--ink); }
+.home-logo img { width: 100%; height: auto; display: block; }
+.home-head { display: flex; flex-direction: column; gap: 14px; padding: 18px 0 6px; position: relative; }
+.home-head::before { content: ""; position: absolute; width: 380px; height: 380px; right: -150px; top: -160px; background: radial-gradient(circle, rgba(227,155,45,.22), transparent 62%); pointer-events: none; }
+.mode { display: grid; grid-template-columns: 58px 1fr 22px; gap: 14px; align-items: center; text-decoration: none; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 18px 16px; transition: border-color .2s, transform .15s; }
+.mode:hover { border-color: var(--lamp); }
+.mode:active { transform: scale(.99); }
+.mode.primary { background: linear-gradient(135deg, #2a2118, #191817 60%); border-color: rgba(227,155,45,.6); }
+.mode .ic { width: 58px; height: 58px; border-radius: 16px; background: var(--lamp); color: #121212; display: grid; place-items: center; }
+.mode:not(.primary) .ic { background: var(--surface2); color: var(--lamp); border: 1px solid var(--line); }
+.mode .ic svg { width: 30px; height: 30px; }
+.mode b { display: block; font-size: 1.12rem; letter-spacing: .2em; text-transform: uppercase; }
+.mode span span { color: var(--muted); font-size: .92rem; }
+.mode::after { content: "›"; color: var(--lamp); font-size: 1.9rem; font-weight: 500; line-height: 1; }
+.install-card { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.install-card img { width: 44px; height: 44px; border-radius: 11px; }
+
+/* Probar */
+.bot { display: flex; flex-direction: column; gap: 12px; }
+.bot-head { display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; }
+.avatar { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1.3rem; background: radial-gradient(circle at 50% 35%, #3a2f22, #1b1917); border: 2px solid var(--lamp); color: var(--lamp-hi); }
+.bot-head b { display: block; font-size: 1.12rem; }
+.bot-head span { color: var(--muted); font-size: .88rem; }
+.bot .serif { color: #d9d3c8; font-style: italic; }
+.soon { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 4px 10px; align-self: flex-start; }
+.q-chip { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--surface2); border-radius: 12px; padding: 10px 12px; font-size: .95rem; }
+.q-chip button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: 0; background: var(--lamp-soft); color: var(--lamp-hi); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+
+/* Colaborar: pasos */
+.stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; position: sticky; top: 0; z-index: 5; background: var(--bg); padding: calc(10px + env(safe-area-inset-top)) 0 10px; margin-top: calc(-22px - env(safe-area-inset-top)); }
+.stepper a { text-decoration: none; color: var(--muted); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; display: flex; flex-direction: column; gap: 6px; align-items: center; }
+.stepper a::before { content: ""; display: block; width: 100%; height: 4px; border-radius: 99px; background: var(--line); }
+.stepper a.done::before { background: rgba(227,155,45,.5); }
+.stepper a[aria-current="step"] { color: var(--lamp-hi); }
+.stepper a[aria-current="step"]::before { background: var(--lamp); box-shadow: 0 0 10px rgba(227,155,45,.6); }
+.stepno { color: var(--lamp); font-weight: 700; font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; }
+.overview { counter-reset: s; }
+.ov { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; text-decoration: none; color: var(--ink); padding: 14px 0; border-top: 1px solid var(--line); }
+.ov:first-child { border-top: 0; padding-top: 0; }
+.ov .n { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--lamp); color: var(--lamp-hi); display: grid; place-items: center; font-weight: 700; }
+.ov b { display: block; font-size: 1.02rem; }
+.ov span span { color: var(--muted); font-size: .92rem; }
+.url { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--surface); border: 1px solid rgba(227,155,45,.6); border-radius: 16px; padding: 14px 16px; text-decoration: none; color: var(--ink); }
+.url > b { font-size: 1.25rem; letter-spacing: .02em; }
+.url i { font-style: normal; background: var(--lamp); color: #121212; border-radius: 999px; padding: 8px 14px; font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.idea { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; background: var(--bg); border: 1px dashed rgba(227,155,45,.55); border-radius: 12px; padding: 11px 12px; font-size: .95rem; line-height: 1.4; }
+.idea button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; border: 0; background: var(--lamp-soft); color: var(--lamp-hi); border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.olist { margin: 0; padding: 0; list-style: none; counter-reset: o; display: flex; flex-direction: column; gap: 12px; }
+.olist li { counter-increment: o; display: grid; grid-template-columns: 28px 1fr; gap: 10px; }
+.olist li::before { content: counter(o); width: 26px; height: 26px; border-radius: 50%; background: var(--lamp-soft); color: var(--lamp-hi); font-weight: 700; font-size: .85rem; display: grid; place-items: center; }
+.fail { display: flex; flex-direction: column; gap: 8px; }
+.cnt { font-weight: 700; color: var(--lamp-hi); }
+
+/* Formularios */
+.layer { font-weight: 700; color: var(--lamp-hi); font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
+.ring { width: 30px; height: 30px; flex: none; display: inline-block; }
+.layer-sub { color: var(--muted); font-size: .9rem; margin-top: -4px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+label { font-weight: 600; font-size: .86rem; }
+input[type="text"], textarea { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; }
+input[type="text"]:focus, textarea:focus { border-color: var(--lamp); outline: none; box-shadow: 0 0 0 3px var(--lamp-soft); }
+input::placeholder, textarea::placeholder { color: #6e6961; }
+textarea { min-height: 84px; resize: vertical; line-height: 1.45; }
+textarea.tall { min-height: 170px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; font-size: .92rem; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--lamp); flex: none; }
+.out { background: var(--bg); border: 1px dashed rgba(227,155,45,.55); border-radius: 12px; padding: 13px; font-size: .86rem; white-space: pre-wrap; max-height: 320px; overflow: auto; line-height: 1.5; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #e3ddd2; }
+.out .ph { color: var(--lamp); font-style: italic; }
+.out.short { max-height: none; font-family: var(--sans); font-size: .95rem; }
+
+/* Evalúa */
+.score-card { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.meter { background: var(--bg); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+.meter .lab { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.meter .num { font-size: 2.2rem; font-weight: 700; color: var(--lamp-hi); line-height: 1; font-variant-numeric: tabular-nums; }
+.meter.off .num { color: var(--line); }
+.bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #b8741a, var(--lamp), var(--lamp-hi)); transition: width .6s ease; }
+.verdict { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: center; }
+.verdict .lampico { width: 52px; height: 52px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--line); display: grid; place-items: center; position: relative; }
+.lampico i { width: 16px; height: 16px; border-radius: 50%; background: #4a4239; transition: background .4s, box-shadow .4s; }
+.lampico[data-lv="1"] i { background: #8a5a1c; box-shadow: 0 0 6px 2px rgba(227,155,45,.25); }
+.lampico[data-lv="2"] i { background: var(--lamp); box-shadow: 0 0 12px 5px rgba(227,155,45,.45); }
+.lampico[data-lv="3"] i { background: var(--lamp-hi); box-shadow: 0 0 20px 9px rgba(245,184,74,.6); }
+.verdict b { display: block; font-size: 1.15rem; line-height: 1.2; }
+.verdict span { color: var(--muted); font-size: .9rem; line-height: 1.35; display: block; }
+.ingr { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ingr li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--bg); border-left: 4px solid var(--line); }
+.ingr li.full { border-left-color: var(--good); }
+.ingr li.half { border-left-color: var(--mid); }
+.ingr li.none { border-left-color: var(--bad); }
+.ingr b { font-size: .92rem; }
+.ingr .tip { grid-column: 1 / -1; color: var(--muted); font-size: .84rem; line-height: 1.4; }
+.dots { display: flex; gap: 4px; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--line); display: block; }
+.dots i.on { background: var(--lamp); }
+.compare { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: .9rem; color: var(--muted); }
+.compare s { color: var(--bad); font-weight: 700; }
+.compare strong { color: var(--good); font-size: 1.1rem; }
+.timer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.clock { font-size: 2.5rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1; }
+.clock.done { color: var(--lamp-hi); }
+.crit { display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-top: 1px solid var(--line); }
+.crit:first-child { border-top: 0; padding-top: 0; }
+.crit h3 { font-size: .98rem; }
+.crit .q { color: var(--muted); font-size: .88rem; line-height: 1.35; }
+.lv { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.lv button { font: inherit; font-size: .72rem; font-weight: 600; padding: 8px 2px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; line-height: 1.15; }
+.lv button b { display: block; font-size: 1.1rem; }
+.lv button[aria-pressed="true"] { border-color: var(--lamp); background: var(--lamp); color: #121212; }
+.desc { font-size: .86rem; background: var(--lamp-soft); border-radius: 10px; padding: 8px 11px; }
+.desc:empty { display: none; }
+.target { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--lamp-soft); border-radius: 14px; padding: 10px 14px; font-size: .92rem; }
+.target button { font: inherit; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--lamp-hi); background: none; border: 0; cursor: pointer; }
+@keyframes pop { 0% { transform: scale(.96); opacity: .4; } 60% { transform: scale(1.02); } 100% { transform: none; opacity: 1; } }
+.pop { animation: pop .45s ease; }
+
+/* Proyecto */
+.credits { display: flex; flex-direction: column; gap: 4px; }
+.credits p { font-size: .92rem; }
+.signoff { display: flex; justify-content: center; padding: 8px 0 4px; }
+.signoff img { width: 160px; opacity: .8; }
+
+/* ---------- Animación de arranque ---------- */
+#splash { position: fixed; inset: 0; z-index: 100; background: radial-gradient(ellipse at 50% 40%, #1b1712 0%, #0b0b0b 60%, #050505 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; padding: 24px; transition: opacity .6s ease, transform .6s ease; overflow: hidden; }
+#splash.out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.stage { width: min(560px, 92vw); position: relative; color: #f4f1ea; }
+.stage svg { width: 100%; height: auto; display: block; overflow: visible; }
+.dust { position: absolute; inset: -40% -10%; pointer-events: none; }
+.dust i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: rgba(245,184,74,.55); opacity: 0; animation: dust 4s linear infinite; }
+@keyframes dust { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: .8; } 100% { opacity: 0; transform: translateY(-120px); } }
+.beam { position: absolute; pointer-events: none; width: 0; height: 0; left: 88.6%; top: 8%; }
+.beam::before { content: ""; position: absolute; left: -900px; top: -900px; width: 1800px; height: 1800px; background: conic-gradient(from 200deg at 50% 50%, transparent 0deg, rgba(245,184,74,.16) 14deg, rgba(245,184,74,.02) 30deg, transparent 32deg); opacity: 0; animation: beam 2.6s ease-in-out 2.2s both; }
+@keyframes beam { 0% { opacity: 0; transform: rotate(-40deg); } 30% { opacity: 1; } 100% { opacity: 0; transform: rotate(60deg); } }
+.lg-line { transform-box: fill-box; transform-origin: left center; animation: drawX .9s cubic-bezier(.6,0,.2,1) .25s both; }
+@keyframes drawX { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.lg-frame { transform-box: fill-box; transform-origin: 50% 70%; animation: build 1s cubic-bezier(.2,.8,.2,1) .8s both; }
+@keyframes build { from { transform: scaleY(0); opacity: 0; } 40% { opacity: 1; } to { transform: scaleY(1); opacity: 1; } }
+.lg-bar { animation: cage 1.1s cubic-bezier(.3,1.35,.5,1) 1.25s both; }
+@keyframes cage { from { transform: translateY(-900px); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+.lg-l-m, .lg-l-i, .lg-l-n, .lg-l-e, .lg-l-r, .lg-up-a { animation: upL .6s cubic-bezier(.2,.8,.2,1) both; }
+.lg-v1, .lg-v2 { animation: downL .6s cubic-bezier(.2,.8,.2,1) both; }
+.lg-l-m { animation-delay: 1.5s; } .lg-l-i { animation-delay: 1.58s; } .lg-l-n { animation-delay: 1.66s; } .lg-l-e { animation-delay: 1.74s; } .lg-l-r { animation-delay: 1.82s; } .lg-up-a { animation-delay: 1.98s; }
+.lg-v1 { animation-delay: 1.9s; } .lg-v2 { animation-delay: 2.06s; }
+@keyframes upL { from { transform: translateY(160px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes downL { from { transform: translateY(-160px); opacity: 0; } to { transform: none; opacity: 1; } }
+.lg-lamp { transform-box: fill-box; transform-origin: center; fill: #3d342a; animation: lampOn .5s ease 2.3s both; }
+@keyframes lampOn { 0% { fill: #3d342a; transform: scale(.6); } 40% { fill: #fff3d6; transform: scale(1.35); } 70% { fill: #5a4630; } 100% { fill: #e39b2d; transform: scale(1); } }
+.lg-glow { transform-box: fill-box; transform-origin: center; opacity: 0; animation: glowIn .9s ease 2.35s both, breathe 2.4s ease-in-out 3.3s infinite; }
+@keyframes glowIn { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes breathe { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .65; transform: scale(.85); } }
+.lg-tag { animation: tagIn 1s ease 2.6s both; }
+@keyframes tagIn { from { opacity: 0; transform: translateY(20px); } to { opacity: .85; transform: none; } }
+.loader { width: min(300px, 80vw); display: flex; flex-direction: column; gap: 9px; animation: fade .6s ease 1.2s both; }
+.track { height: 4px; border-radius: 999px; background: #2a2723; overflow: hidden; }
+.track i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8a5a1c, var(--lamp), #fff0c9); box-shadow: 0 0 12px rgba(227,155,45,.8); }
+.loader .row { display: flex; justify-content: space-between; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8f897f; font-variant-numeric: tabular-nums; }
+.skip { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; font: inherit; font-weight: 600; font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: #8f897f; background: none; border: 0; cursor: pointer; padding: 8px; }
+
+/* Hoja de instalación */
+#sheet { position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.66); display: flex; align-items: flex-end; justify-content: center; }
+.sheet-in { width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 24px 22px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; animation: slideUp .45s cubic-bezier(.2,.8,.2,1) both; }
+@media (min-width: 560px) { #sheet { align-items: center; } .sheet-in { border-radius: 24px; border-bottom: 1px solid var(--line); } }
+@keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-in img { width: 64px; height: 64px; border-radius: 16px; align-self: center; }
+.sheet-in h2 { text-align: center; font-size: 1.35rem; }
+.sheet-in > p { text-align: center; color: var(--muted); }
+.help { font-size: .92rem; background: var(--lamp-soft); border-radius: 12px; padding: 12px 14px; line-height: 1.5; }
+.ok { color: var(--good); font-weight: 600; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .view.active, .lg-line, .lg-frame, .lg-bar, .lg-l-m, .lg-l-i, .lg-l-n, .lg-l-e, .lg-l-r, .lg-up-a, .lg-v1, .lg-v2, .lg-lamp, .lg-glow, .lg-tag, .loader, .sheet-in, .pop { animation: none !important; }
+  .lg-lamp { fill: #e39b2d; } .lg-glow { opacity: 1; } .lg-tag { opacity: .85; }
+  .dust, .beam { display: none; }
+  #splash, .bar i { transition: none; }
+}
+
+/* Navegación inferior */
+nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(15,15,15,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
+nav.tabs ul { list-style: none; margin: 0 auto; padding: 0; max-width: 680px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+nav.tabs a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 7px 2px; text-decoration: none; color: var(--muted); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; border-radius: 12px; }
+nav.tabs svg { width: 24px; height: 24px; }
+nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-soft); }
+@media (max-width: 370px) { .row2, .score-card { grid-template-columns: 1fr; } h1 { font-size: 1.7rem; } }
+</style>
+</head>
+<body>
+
+<!-- Animación de arranque -->
+<div id="splash" hidden aria-label="Cargando MinerIA viva">
+  <button type="button" class="skip" id="b-skip">Saltar</button>
+  <div class="stage" aria-hidden="true">
+    <div class="dust" id="dust"></div>
+    <div class="beam"></div>
+    <svg viewBox="0 0 3160 1320" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="lampglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".95"/><stop offset=".25" stop-color="#e39b2d" stop-opacity=".45"/><stop offset="1" stop-color="#e39b2d" stop-opacity="0"/></radialGradient></defs><circle class="lg-glow" cx="2800.0" cy="104.5" r="243.0" fill="url(#lampglow)"/><g fill="currentColor" fill-rule="evenodd"><path class="lg-line" d="M24 641 24 653 3132 653 3132 641Z"/><path class="lg-frame" d="M2325 941 2340 950 2379 888 2387 878 2464 828 2465 830 2397 941 2412 950 2495 812 2498 810 2743 810 2744 811 2744 945 2766 945 2766 894 2767 893 2832 941 2834 945 2842 949 2846 945 2856 945 2856 654 2828 654 2834 659 2834 666 2767 720 2766 719 2766 654 2744 654 2744 779 2743 780 2517 780 2516 779 2517 776 2592 654 2572 654 2570 656 2497 776 2496 768 2497 767 2502 697 2506 691 2512 686 2569 654 2552 654 2520 673 2518 672 2530 654 2510 654ZM2833 821 2834 822 2834 931 2833 932 2766 881 2766 875ZM2474 811 2473 813 2399 861 2397 860 2440 795 2441 796 2441 810 2473 810ZM2767 749 2834 803 2834 810 2767 864 2766 863 2766 750ZM2491 715 2492 716 2492 728 2491 729 2488 779 2487 780 2451 780 2450 778ZM2833 677 2834 678 2834 791 2833 792 2766 738 2766 731ZM2880 60 2720 60 2720 149 2743 149 2744 150 2744 300 2743 301 2740 299 2737 300 2543 603 2518 640 2540 640 2545 630 2607 535 2608 539 2593 612 2593 617 2582 637 2576 640 2601 640 2602 636 2743 405 2744 406 2744 640 2766 640 2766 606 2767 605 2806 636 2809 640 2824 640 2766 594 2766 587 2833 533 2834 534 2834 640 2856 640 2856 402 2857 401 2871 401 2871 384 2857 384 2856 383 2856 150 2857 149 2880 149ZM2675 481 2676 483 2606 597 2605 592 2621 512 2632 496ZM2767 461 2834 515 2834 522 2767 576 2766 575 2766 462ZM2818 401 2833 401 2834 402 2834 503 2833 504 2766 450 2766 443ZM2766 431 2766 402 2767 401 2803 401 2804 402 2767 432ZM2722 356 2723 357 2701 439 2699 445 2685 468 2680 471 2641 484 2640 483ZM2743 323 2744 324 2744 381 2742 382 2738 380 2735 384 2729 384 2728 397 2717 414 2716 411 2737 334ZM2766 318 2767 317 2831 368 2834 371 2834 378 2827 384 2767 384 2766 383ZM2833 245 2834 246 2834 359 2833 360 2766 306 2766 299ZM2767 173 2834 227 2834 234 2767 288 2766 287 2766 174ZM2766 150 2767 149 2833 149 2834 150 2834 215 2833 216 2766 162ZM2797 77 2808 78 2817 83 2824 91 2827 99 2827 110 2822 121 2814 128 2803 132 2792 131 2783 126 2776 118 2773 110 2773 99 2778 88 2786 81ZM2702 24 2702 54 2898 54 2898 24Z"/><path class="lg-bar" d="M1733 353 1733 950 1870 950 1870 353Z"/><path class="lg-l-m" d="M260 348 260 599 293 599 293 418 294 417 385 568 402 568 492 416 493 417 493 599 527 599 527 348 498 348 394 525 289 348Z"/><path class="lg-l-i" d="M631 348 631 599 666 599 666 348Z"/><path class="lg-l-n" d="M769 348 769 599 804 599 804 413 805 412 956 599 985 599 985 348 950 348 950 534 949 535 798 348Z"/><path class="lg-l-e" d="M1089 348 1089 599 1270 599 1270 569 1125 569 1124 568 1124 487 1125 486 1250 486 1250 457 1125 457 1124 456 1124 379 1125 378 1265 378 1265 348Z"/><path class="lg-l-r" d="M1357 348 1357 599 1392 599 1392 523 1393 522 1471 522 1525 599 1563 599 1504 516 1505 514 1521 507 1530 501 1542 489 1549 479 1556 462 1559 447 1558 417 1551 395 1541 380 1528 368 1517 361 1506 356 1484 350 1467 348ZM1392 379 1393 378 1461 378 1482 381 1501 389 1514 401 1518 407 1524 425 1524 445 1521 457 1516 467 1505 479 1491 487 1482 490 1462 493 1393 493 1392 492Z"/><path class="lg-up-a" d="M2106 348 1996 599 2034 599 2109 426 2125 392 2217 599 2251 599 2141 348Z"/><path class="lg-v1" d="M1351 695 1461 945 1497 945 1606 695 1572 695 1482 899 1480 901 1475 892 1389 695Z"/><path class="lg-v2" d="M1996 695 2106 945 2142 945 2251 695 2216 695 2125 901 2118 888 2034 695Z"/><path class="lg-tag" d="M2970 1253 2950 1296 2956 1296 2961 1285 2983 1285 2988 1295 2994 1296 2975 1253ZM2972 1259 2982 1280 2981 1281 2964 1281 2963 1280ZM2883 1253 2882 1254 2882 1296 2908 1296 2916 1292 2920 1288 2924 1278 2924 1272 2920 1262 2915 1257 2908 1254ZM2889 1258 2905 1258 2915 1264 2918 1269 2918 1280 2913 1288 2905 1292 2889 1292 2888 1291 2888 1259ZM2809 1253 2809 1296 2814 1296 2814 1265 2815 1264 2841 1296 2846 1296 2846 1254 2841 1253 2841 1284 2839 1285 2813 1253ZM2745 1253 2744 1254 2744 1296 2775 1296 2775 1292 2750 1292 2749 1291 2749 1278 2750 1277 2771 1277 2771 1272 2750 1272 2749 1271 2749 1259 2750 1258 2774 1258 2774 1253ZM2676 1253 2676 1255 2692 1280 2693 1296 2698 1296 2698 1281 2715 1253 2709 1254 2696 1276 2693 1274 2683 1256 2680 1253ZM2618 1253 2618 1296 2649 1296 2649 1292 2624 1292 2623 1291 2623 1278 2624 1277 2645 1277 2645 1272 2624 1272 2623 1271 2623 1259 2624 1258 2648 1258 2648 1254 2647 1253ZM2558 1253 2558 1296 2587 1296 2587 1292 2564 1292 2563 1291 2563 1253ZM2445 1253 2445 1296 2450 1296 2450 1265 2451 1264 2477 1296 2482 1296 2482 1254 2481 1253 2476 1254 2476 1284 2475 1285 2450 1254ZM2380 1253 2380 1296 2411 1296 2411 1292 2386 1292 2385 1291 2385 1278 2386 1277 2407 1277 2407 1272 2386 1272 2385 1271 2385 1259 2386 1258 2410 1258 2410 1253ZM2285 1253 2266 1296 2271 1296 2277 1285 2299 1285 2304 1296 2310 1296 2291 1254ZM2288 1259 2297 1280 2296 1281 2279 1281 2278 1280ZM2208 1253 2208 1258 2222 1258 2223 1259 2223 1296 2228 1296 2228 1259 2229 1258 2243 1258 2243 1253ZM2147 1253 2147 1296 2152 1296 2152 1284 2153 1283 2166 1283 2176 1296 2181 1296 2172 1283 2179 1277 2181 1273 2181 1263 2178 1258 2171 1254 2165 1253ZM2152 1259 2153 1258 2171 1259 2176 1265 2175 1274 2170 1278 2166 1279 2153 1279 2152 1278ZM2083 1253 2082 1254 2082 1296 2113 1296 2113 1292 2088 1292 2087 1291 2087 1278 2088 1277 2109 1277 2109 1272 2088 1272 2087 1271 2087 1259 2088 1258 2112 1258 2112 1253ZM2041 1253 2040 1254 2040 1296 2045 1296 2045 1253ZM1967 1253 1985 1295 1992 1296 2010 1256 2010 1253 2005 1254 1991 1287 1989 1289 1974 1255 1972 1253ZM1901 1253 1901 1296 1906 1296 1906 1265 1907 1264 1933 1296 1938 1296 1938 1254 1933 1253 1933 1284 1931 1285 1905 1253ZM1840 1253 1832 1256 1825 1263 1822 1271 1822 1279 1825 1287 1834 1295 1840 1297 1850 1297 1856 1295 1865 1287 1868 1279 1868 1271 1865 1263 1858 1256 1850 1253ZM1839 1258 1845 1257 1851 1258 1855 1260 1862 1269 1863 1273 1862 1281 1859 1286 1853 1291 1850 1292 1837 1291 1830 1285 1827 1277 1828 1269 1830 1265ZM1771 1254 1764 1258 1758 1267 1757 1270 1758 1283 1762 1290 1771 1296 1775 1297 1788 1296 1795 1291 1792 1287 1785 1292 1774 1292 1770 1290 1763 1282 1762 1271 1764 1266 1770 1260 1774 1258 1780 1257 1785 1258 1792 1262 1796 1259 1785 1253ZM1657 1253 1656 1254 1656 1296 1687 1296 1687 1292 1662 1292 1661 1291 1661 1278 1662 1277 1683 1277 1683 1272 1662 1272 1661 1271 1661 1259 1662 1258 1686 1258 1686 1253ZM1599 1254 1592 1261 1593 1271 1598 1275 1615 1280 1618 1283 1618 1288 1615 1291 1610 1293 1600 1292 1592 1288 1591 1292 1595 1295 1602 1297 1615 1296 1619 1294 1623 1289 1622 1279 1617 1275 1600 1270 1597 1267 1597 1262 1600 1259 1605 1257 1615 1258 1620 1261 1621 1256 1613 1253ZM1494 1253 1486 1256 1479 1263 1476 1271 1476 1279 1479 1287 1488 1295 1494 1297 1504 1297 1510 1295 1519 1287 1522 1279 1522 1271 1519 1263 1512 1256 1504 1253ZM1493 1258 1499 1257 1505 1258 1509 1260 1516 1269 1517 1273 1516 1281 1513 1286 1507 1291 1504 1292 1491 1291 1484 1285 1481 1277 1482 1269 1484 1265ZM1407 1253 1406 1254 1406 1296 1411 1296 1411 1265 1412 1264 1438 1296 1443 1296 1443 1253 1438 1253 1438 1285 1437 1286 1410 1253ZM1311 1253 1292 1296 1297 1296 1303 1285 1325 1285 1330 1296 1336 1296 1317 1254ZM1314 1259 1323 1280 1322 1281 1305 1281 1304 1280ZM1256 1253 1256 1296 1261 1296 1261 1253ZM1188 1253 1188 1296 1193 1296 1193 1284 1194 1283 1207 1283 1216 1296 1222 1296 1213 1283 1220 1277 1222 1273 1221 1261 1212 1254ZM1193 1259 1194 1258 1209 1258 1213 1260 1217 1266 1216 1273 1211 1278 1194 1279 1193 1278ZM1123 1254 1117 1257 1110 1266 1109 1269 1110 1284 1116 1292 1123 1296 1127 1297 1140 1296 1147 1292 1153 1284 1154 1281 1153 1266 1146 1257 1137 1253ZM1126 1258 1132 1257 1141 1260 1147 1266 1149 1271 1149 1279 1147 1284 1141 1290 1137 1292 1126 1292 1122 1290 1116 1284 1114 1280 1114 1270 1116 1266 1122 1260ZM1047 1253 1047 1258 1061 1258 1062 1259 1062 1296 1067 1296 1067 1259 1068 1258 1082 1258 1082 1253ZM1000 1253 995 1255 991 1259 989 1265 990 1270 996 1275 1013 1280 1016 1283 1016 1287 1013 1291 1007 1293 998 1292 991 1288 989 1292 993 1295 1000 1297 1010 1297 1017 1294 1020 1291 1021 1281 1018 1277 1012 1274 999 1271 995 1267 995 1262 999 1258 1009 1257 1018 1260 1019 1256 1011 1253ZM951 1253 950 1254 950 1296 956 1296 956 1254ZM877 1253 877 1296 882 1296 882 1278 883 1277 907 1277 908 1278 908 1296 914 1296 914 1254 913 1253 908 1254 908 1271 907 1272 883 1272 882 1271 882 1253ZM782 1253 762 1296 768 1296 771 1288 774 1285 795 1285 798 1288 801 1296 807 1296 788 1254ZM784 1260 786 1261 794 1279 793 1281 776 1281 775 1280ZM709 1253 709 1296 738 1296 738 1292 715 1292 714 1291 714 1253ZM605 1253 605 1296 636 1296 636 1292 611 1292 610 1291 610 1278 611 1277 632 1277 632 1272 611 1272 610 1271 610 1259 611 1258 635 1258 635 1254 634 1253ZM532 1253 532 1284 535 1291 538 1294 545 1297 554 1297 563 1293 568 1283 568 1253 563 1253 563 1282 561 1287 555 1292 545 1292 539 1287 537 1282 537 1253ZM462 1257 457 1262 453 1273 454 1282 457 1288 462 1293 468 1296 475 1297 485 1305 492 1306 498 1304 501 1301 499 1298 493 1302 489 1302 482 1297 493 1291 499 1280 499 1270 494 1260 489 1256 481 1253 471 1253ZM468 1259 476 1257 482 1258 491 1265 494 1272 494 1278 491 1285 486 1290 482 1292 471 1292 464 1288 460 1283 459 1270 462 1264ZM362 1253 342 1296 348 1296 351 1288 354 1285 375 1285 378 1288 381 1296 387 1296 368 1254ZM364 1260 366 1261 374 1279 373 1281 356 1281 355 1280ZM281 1253 280 1254 280 1296 286 1296 286 1284 287 1283 300 1283 309 1296 315 1296 306 1284 306 1282 312 1278 315 1272 315 1265 313 1260 309 1256 304 1254ZM286 1259 287 1258 302 1258 306 1260 310 1267 309 1273 305 1277 300 1279 287 1279 286 1278ZM225 1253 206 1296 211 1296 217 1285 239 1285 244 1296 250 1296 231 1254ZM228 1259 237 1280 236 1281 219 1281 218 1280ZM175 1256 164 1253 147 1253 147 1296 152 1296 152 1284 153 1283 169 1283 176 1280 179 1277 181 1273 181 1264ZM152 1259 153 1258 168 1258 172 1260 176 1266 175 1273 171 1277 166 1279 153 1279 152 1278Z"/></g><circle class="lg-lamp" cx="2800.0" cy="104.5" r="27.0" fill="#e39b2d"/></svg>
+  </div>
+  <div class="loader">
+    <div class="track"><i id="ld-bar"></i></div>
+    <div class="row"><span id="ld-msg">Bajando en la jaula…</span><span id="ld-pct">0%</span></div>
+  </div>
+</div>
+
+<!-- Instalación (solo en el navegador) -->
+<div id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-in">
+    <img src="icons/icon-192.png" alt="">
+    <h2 id="sheet-title">Lleva MinerIA viva contigo</h2>
+    <p>Instálala y tendrás la app en tu pantalla de inicio o en tu escritorio, con su icono. Funciona también sin conexión.</p>
+    <div id="sheet-actions" class="lst">
+      <button type="button" class="btn wide" id="b-install">Instalar la app</button>
+      <p class="help" id="install-help" hidden></p>
+      <button type="button" class="btn ghost wide" id="b-later">Ahora no, seguir en el navegador</button>
+    </div>
+    <div id="sheet-done" class="lst" hidden>
+      <p class="ok">¡MinerIA viva ya está instalada!</p>
+      <p class="help">Búscala en tu pantalla de inicio o en tu escritorio y ábrela desde su icono.</p>
+      <button type="button" class="btn ghost wide" id="b-close-sheet">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<main class="app">
+
+<!-- INICIO -->
+<section class="view" id="v-inicio" aria-labelledby="t-inicio">
+  <div class="home-head">
+    <button type="button" class="home-logo" id="b-replay" aria-label="Ver la animación de bienvenida otra vez"><img src="icons/logo-blanco.svg" alt="" width="3160" height="1320"></button>
+    <h1 id="t-inicio" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">MinerIA viva</h1>
+  </div>
+  <p class="serif" style="color:#d9d3c8">Detrás de cada recuerdo de la mina hay una vida. Escúchala, hazle preguntas y ayúdanos a que siga hablando.</p>
+
+  <a class="mode primary" href="#probar">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></span>
+    <span><b>Probar</b><span>Conversa con los chatbots que ya hablan desde la memoria de la mina.</span></span>
+  </a>
+  <a class="mode" href="#colaborar">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5l5 5"/><path d="M4 20l1.5-5.5L15 5l4 4-9.5 9.5z"/><path d="M12 8l4 4"/></svg></span>
+    <span><b>Colaborar</b><span>Crea tu propio chatbot en cuatro pasos. Sin saber informática.</span></span>
+  </a>
+
+  <div class="card install-card" id="install-card" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <div style="display:flex;flex-direction:column;gap:8px">
+      <p><b>Instala la app</b> <span class="muted small">para tenerla a mano en el móvil o en el ordenador.</span></p>
+      <div class="btns"><button type="button" class="btn alt" id="b-install-card">Instalar</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBAR -->
+<section class="view" id="v-probar" aria-labelledby="t-probar">
+  <p class="kick">Probar</p>
+  <h2 id="t-probar">Habla con la memoria de la mina</h2>
+  <p class="muted">Cada chatbot habla desde testimonios reales de quienes vivieron la minería de Puertollano. Se abren en PartyRock, en una pestaña nueva.</p>
+  <div class="lst" id="bots"></div>
+
+  <div class="card">
+    <h3>Para empezar la conversación</h3>
+    <p class="small muted">Copia una pregunta y pégala en el chat. O mejor: pregúntale lo que tú quieras saber.</p>
+    <div class="lst" id="starter-qs"></div>
+    <p class="toast" id="q-toast" role="status"></p>
+  </div>
+
+  <div class="note"><b>Recuerda:</b> son chatbots. Hablan desde testimonios reales, pero pueden equivocarse. Si algo no te cuadra, pregúntalo en casa o contrástalo con otras fuentes.</div>
+</section>
+
+<!-- COLABORAR (resumen) -->
+<section class="view" id="v-colaborar" aria-labelledby="t-colaborar">
+  <p class="kick">Colaborar</p>
+  <h2 id="t-colaborar">Da voz a un testimonio</h2>
+  <p class="muted">No hace falta saber informática: <b style="color:var(--ink)">si sabes escribir una frase, sabes crear un chatbot</b>. Lo harás en cuatro pasos, como quien baja a la mina: de la superficie a lo más hondo.</p>
+
+  <div class="card overview">
+    <a class="ov" href="#crea"><span class="n">1</span><span><b>Crea</b><span>Un chatbot con una sola frase en PartyRock. Funcionará… mal. A propósito.</span></span></a>
+    <a class="ov" href="#afina"><span class="n">2</span><span><b>Afina</b><span>Dale memoria, capa a capa: quién es, cómo es, qué recuerda y para qué clase.</span></span></a>
+    <a class="ov" href="#prueba"><span class="n">3</span><span><b>Prueba</b><span>Lleva tu prompt a PartyRock y compara con el primero.</span></span></a>
+    <a class="ov" href="#evalua"><span class="n">4</span><span><b>Evalúa</b><span>Revisión automática y una conversación de 5 minutos con rúbrica.</span></span></a>
+  </div>
+
+  <div class="card">
+    <h3>Qué necesitas</h3>
+    <ul class="olist">
+      <li><span>Una cuenta en <b>PartyRock</b> (gratis): entras con Amazon, Google o Apple.</span></li>
+      <li><span>Un <b>testimonio</b>: el resumen de lo que contó alguien que vivió la mina. Si aún no tienes uno, la app trae ejemplos inventados para practicar.</span></li>
+      <li><span>Si es una persona real, su <b>permiso</b>. Sin apellidos ni datos que la identifiquen.</span></li>
+    </ul>
+  </div>
+  <a class="btn wide" href="#crea">Empezar: paso 1</a>
+</section>
+
+<!-- 1. CREA -->
+<section class="view" id="v-crea" aria-labelledby="t-crea">
+  <nav class="stepper" aria-label="Pasos"></nav>
+  <p class="stepno">Paso 1 de 4</p>
+  <h2 id="t-crea">Crea un chatbot… que funcione mal</h2>
+  <p>Empezamos por lo más fácil: pedirle a la IA un chatbot con <b>una sola frase</b>. Va a funcionar, pero sonará a enciclopedia. <span class="l">Lo hacemos a propósito:</span> así verás qué le falta para sonar a alguien que bajó al pozo.</p>
+
+  <div class="card lit">
+    <p><span class="l">1. Copia esta frase</span> (o una parecida):</p>
+    <div class="lst" id="ideas"></div>
+    <p class="toast" id="idea-toast" role="status"></p>
+  </div>
+
+  <p class="stepno">2. Abre PartyRock</p>
+  <a class="url" href="https://partyrock.aws/" target="_blank" rel="noopener"><b>partyrock.aws</b><i>Abrir ↗</i></a>
+  <p class="note"><b>Truco:</b> si PartyRock se abre dentro de otra app, pásalo al navegador para poder ir y volver sin perderlo. En <b>Android</b>, menú <b>⋮</b> › «Abrir en Chrome». En <b>iPhone</b>, el icono de la brújula de Safari.</p>
+
+  <div class="card">
+    <ol class="olist" style="counter-reset:o 2">
+      <li><span><b>Inicia sesión</b>, ve a <b>«Usar IA»</b>, genera un <b>«Flow»</b> y pega la frase que copiaste.</span></li>
+      <li><span><b>Crea.</b> PartyRock monta tu app con su ventana de chat.</span></li>
+      <li><span><b>Hazle estas tres preguntas</b> y fíjate bien en cómo responde:</span></li>
+    </ol>
+    <div class="lst" id="test-qs"></div>
+    <p class="toast" id="tq-toast" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>¿Qué ha pasado? Marca lo que notes</h3>
+    <div class="fail" id="fails"></div>
+    <p class="small" id="fail-msg"></p>
+  </div>
+
+  <a class="btn wide" href="#afina">Siguiente: dale memoria</a>
+</section>
+
+<!-- 2. AFINA -->
+<section class="view" id="v-afina" aria-labelledby="t-afina">
+  <nav class="stepper" aria-label="Pasos"></nav>
+  <p class="stepno">Paso 2 de 4</p>
+  <h2 id="t-afina">Dale memoria, capa a capa</h2>
+  <p>Una persona no se resume en una frase. Como en <b>La Cebolla Sónica</b>, la vamos a construir <b>por capas</b>, de fuera hacia dentro. Al final tendrás un prompt listo para pegar.</p>
+
+  <div class="card">
+    <p class="small muted" style="margin-bottom:2px">¿Sin testimonio todavía? Carga un ejemplo inventado:</p>
+    <div class="chips" role="group" aria-label="Ejemplos">
+      <button type="button" class="chip" data-p="manuel">Manuel, picador</button>
+      <button type="button" class="chip" data-p="carmen">Carmen, lampistera</button>
+      <button type="button" class="chip" data-p="julia">Julia, del poblado</button>
+      <button type="button" class="chip" data-p="poblado">Los vecinos del poblado</button>
+      <button type="button" class="chip ghost" id="b-clear">Vaciar</button>
+    </div>
+  </div>
+
+  <div class="card lit">
+    <p class="layer"><span class="ring" data-n="1"></span>Capa 1 · Quién es</p>
+    <p class="layer-sub">Sin apellidos ni datos que permitan identificarle.</p>
+    <div class="row2">
+      <div class="field"><label for="f-nombre">Nombre</label><input type="text" id="f-nombre" placeholder="Manuel"></div>
+      <div class="field"><label for="f-edad">Edad</label><input type="text" id="f-edad" inputmode="numeric" placeholder="84"></div>
+    </div>
+    <div class="field"><label for="f-oficio">Oficio o papel en la mina</label><input type="text" id="f-oficio" placeholder="Ayudante de picador, lampistera, mujer de minero…"></div>
+    <div class="field"><label for="f-lugar">Dónde trabajó o vivió</label><input type="text" id="f-lugar" placeholder="Un pozo de Puertollano, un poblado minero…"></div>
+    <div class="field"><label for="f-epoca">Cuándo y cuánto tiempo</label><input type="text" id="f-epoca" placeholder="Entró con 16 años y estuvo más de veinte"></div>
+    <label class="check"><input type="checkbox" id="f-colectiva"> Es una voz colectiva: reúne a varias personas que hablan como «nosotros».</label>
+  </div>
+
+  <div class="card lit">
+    <p class="layer"><span class="ring" data-n="2"></span>Capa 2 · Cómo es</p>
+    <div class="field"><label for="f-caracter">Su carácter, su actitud</label><textarea id="f-caracter" placeholder="Tranquilo, de pocas palabras al principio; se le ilumina la cara al hablar de sus compañeros…"></textarea></div>
+  </div>
+
+  <div class="card lit">
+    <p class="layer"><span class="ring" data-n="3"></span>Capa 3 · Qué recuerda y cómo lo cuenta</p>
+    <div class="field"><label for="f-recuerda">Lo que recuerda: el resumen del testimonio</label><textarea class="tall" id="f-recuerda" placeholder="El trabajo, las anécdotas, la vida en casa, los compañeros, el miedo, las fiestas…"></textarea></div>
+    <div class="field"><label for="f-habla">Cómo habla</label><input type="text" id="f-habla" placeholder="Con calma, expresiones de la zona: «zagal», «pos claro»…"></div>
+    <label class="check"><input type="checkbox" id="f-real"> Es el testimonio de una persona real y tenemos su permiso para darle voz.</label>
+  </div>
+
+  <div class="card lit">
+    <p class="layer"><span class="ring" data-n="4"></span>Capa 4 · Tu aula</p>
+    <div class="row2">
+      <div class="field"><label for="f-materia">Asignatura</label><input type="text" id="f-materia" placeholder="Geografía e Historia"></div>
+      <div class="field"><label for="f-alumnos">Edad del alumnado</label><input type="text" id="f-alumnos" inputmode="numeric" placeholder="14"></div>
+    </div>
+    <div class="field"><label for="f-docente">Nombre del profe</label><input type="text" id="f-docente" placeholder="Ana"></div>
+  </div>
+
+  <div class="card">
+    <h3>Tu prompt</h3>
+    <p class="small muted">Se escribe solo mientras rellenas las capas. Lo que está en ámbar aún falta.</p>
+    <div class="out" id="prompt-out" aria-live="polite"></div>
+    <div class="btns"><button type="button" class="btn alt" id="b-copy">Copiar prompt</button></div>
+    <p class="toast" id="copy-toast" role="status"></p>
+  </div>
+
+  <a class="btn wide" href="#prueba">Siguiente: pruébalo</a>
+</section>
+
+<!-- 3. PRUEBA -->
+<section class="view" id="v-prueba" aria-labelledby="t-prueba">
+  <nav class="stepper" aria-label="Pasos"></nav>
+  <p class="stepno">Paso 3 de 4</p>
+  <h2 id="t-prueba">Vuelve a PartyRock con tu prompt</h2>
+  <p>Ahora tu chatbot tiene memoria. Vamos a dársela en PartyRock y a comprobar la diferencia.</p>
+
+  <div class="card lit">
+    <p class="l">1. Copia el prompt</p>
+    <div class="out" id="prompt-out-2" style="max-height:170px"></div>
+    <div class="btns"><button type="button" class="btn" id="b-copy-2">Copiar prompt</button></div>
+    <p class="toast" id="copy-toast-2" role="status"></p>
+  </div>
+
+  <a class="url" href="https://partyrock.aws/" target="_blank" rel="noopener"><b>partyrock.aws</b><i>Abrir ↗</i></a>
+
+  <div class="card">
+    <ol class="olist" style="counter-reset:o 1">
+      <li><span>Abre la app del paso 1 (o crea una nueva con <b>«Crear una app»</b> y añade un <b>«Cuadro de chat»</b>).</span></li>
+      <li><span>En el cuadro de chat, pulsa el <b>lápiz</b> para editarlo. En la pestaña <b>«Prompt»</b>, borra lo que haya y <b>pega tu prompt</b>.</span></li>
+      <li><span>En la pestaña <b>«Instructions»</b>, cambia el mensaje de apertura por este saludo:</span></li>
+    </ol>
+    <div class="out short" id="greet-out"></div>
+    <div class="btns"><button type="button" class="btn alt" id="b-copy-greet">Copiar saludo</button></div>
+    <p class="toast" id="greet-toast" role="status"></p>
+    <ol class="olist" style="counter-reset:o 4">
+      <li><span>Guarda y <b>repite las tres preguntas</b> del paso 1. ¿Notas la diferencia?</span></li>
+    </ol>
+    <div class="lst" id="test-qs-2"></div>
+    <p class="toast" id="tq-toast-2" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h3>¿Suena a él? ¿Es fiel? ¿Es respetuoso?</h3>
+    <p class="muted">Si algo no encaja con el testimonio, no pasa nada: vuelve a <a href="#afina">Afina</a>, cambia la capa que falle y pega el prompt de nuevo.</p>
+    <p class="note"><b>Cuando esté listo, compártelo:</b> pulsa «Compartir», arriba a la derecha, y cambia «Solo tú» por «Cualquiera en la web». Envíanos el enlace y lo sumamos a MinerIA&nbsp;viva.</p>
+  </div>
+
+  <a class="btn wide" href="#evalua">Siguiente: evalúalo</a>
+</section>
+
+<!-- 4. EVALÚA -->
+<section class="view" id="v-evalua" aria-labelledby="t-evalua">
+  <nav class="stepper" aria-label="Pasos" id="stepper-eval"></nav>
+  <p class="stepno" id="eval-stepno">Paso 4 de 4</p>
+  <h2 id="t-evalua">Evalúa el chatbot</h2>
+  <div class="target" id="eval-target" hidden><span>Evaluando: <b id="eval-name"></b></span><button type="button" id="b-untarget">Quitar</button></div>
+  <p>Alan Turing propuso una prueba: si en una conversación de <span class="l">5 minutos</span> no distingues a la máquina de una persona, la máquina la supera. ¿Lo consigue este chatbot?</p>
+
+  <div class="card">
+    <div class="verdict">
+      <span class="lampico" id="v-lamp" data-lv="0"><i></i></span>
+      <div><b id="v-title">¿Se enciende la lámpara?</b><span id="v-sub">Haz las dos evaluaciones.</span></div>
+    </div>
+    <div class="score-card">
+      <div class="meter off" id="m-prompt"><span class="lab">Automática · prompt</span><span class="num" id="n-prompt">–</span><div class="bar"><i id="b-prompt"></i></div></div>
+      <div class="meter off" id="m-bot"><span class="lab">Humana · chatbot</span><span class="num" id="n-bot">–</span><div class="bar"><i id="b-bot"></i></div></div>
+    </div>
+  </div>
+
+  <div class="card lit" id="auto-card">
+    <p class="layer">A · Evaluación automática: el prompt</p>
+    <p class="small muted">Aquí está el prompt de Afina. Si usas otro, pégalo encima.</p>
+    <textarea class="tall" id="f-test" placeholder="Pega aquí las instrucciones de tu chatbot…"></textarea>
+    <div class="btns"><button type="button" class="btn" id="b-analyze">Analizar</button></div>
+    <p class="compare" id="compare" hidden></p>
+    <ul class="ingr" id="ingr" hidden></ul>
+  </div>
+
+  <div class="card lit">
+    <p class="layer">B · Evaluación humana: 5 minutos de conversación</p>
+    <div class="timer">
+      <span class="clock" id="clock" role="timer">5:00</span>
+      <div class="btns">
+        <button type="button" class="btn" id="b-timer">Empezar</button>
+        <button type="button" class="btn ghost" id="b-timer-reset">Reiniciar</button>
+      </div>
+    </div>
+    <p class="small muted">Pregúntale como lo haría tu alumnado. Después puntúa cómo ha respondido.</p>
+    <div id="rubric"></div>
+  </div>
+
+  <div class="card" id="share-card">
+    <h3>¿Tu lámpara ya está encendida?</h3>
+    <p class="muted">Envíanos el enlace de tu chatbot y lo validamos para sumarlo a la app.</p>
+    <div class="btns"><a class="btn alt" href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=GALCiT482kuDLf9RVyIcO6uMHRtMurpAmSjMfNq9ZN5UNUlKWUtaS05QTTBZRkVXVVJWSTZDNE83UC4u" target="_blank" rel="noopener">Enviar mi chatbot ↗</a></div>
+  </div>
+</section>
+
+<!-- PROYECTO -->
+<section class="view" id="v-proyecto" aria-labelledby="t-proyecto">
+  <p class="kick">El proyecto</p>
+  <h2 id="t-proyecto">Para que la historia no se convierta en leyenda</h2>
+  <p class="serif" style="color:#d9d3c8">MinerIA&nbsp;viva recoge los testimonios de quienes vivieron la mina en la comarca de Puertollano y, con inteligencia artificial, hace perdurar su voz para que el alumnado pueda escucharles y hacerles preguntas.</p>
+  <div class="card">
+    <ul class="olist">
+      <li><span><b>Escuchamos.</b> Recogemos los testimonios de quienes vivieron la mina.</span></li>
+      <li><span><b>Damos vida.</b> Con esos testimonios creamos chatbots que hablan desde esa memoria.</span></li>
+      <li><span><b>Conversamos.</b> Cualquier clase puede preguntarles cómo era su vida.</span></li>
+    </ul>
+  </div>
+  <div class="note"><b>La IA no sustituye a nadie.</b> Los chatbots se basan en testimonios reales sin identificar a las personas, y cuidamos la privacidad, la protección de datos y la normativa sobre menores.</div>
+  <div class="btns">
+    <a class="btn alt" href="../" >Web del proyecto</a>
+    <a class="btn alt" href="../guia-chatbots-mineria-viva.pdf" target="_blank" rel="noopener">Guía (PDF)</a>
+    <a class="btn alt" href="../#unete">Participar</a>
+  </div>
+  <div class="card credits">
+    <p class="kick" style="margin-bottom:6px">Créditos</p>
+    <p><b>Impulsa:</b> Ayuntamiento de Puertollano.</p>
+    <p><b>Coordina:</b> CIFP Virgen de Gracia.</p>
+    <p class="muted">El itinerario de creación se basa en <b>Sofrito</b> y en la metodología <b>La Cebolla Sónica</b>, de Ángel Luis González Serrano.</p>
+    <p class="muted small" style="margin-top:6px">Lo que escribes en la app se guarda solo en este dispositivo.</p>
+  </div>
+  <p class="signoff"><img src="icons/logo-sin-lema-blanco.svg" alt="MinerIA viva"></p>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Secciones">
+  <ul>
+    <li><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21V5M19 21V5M15 3h5M16 8l3 3M19 8l-3 3M16 14l3 3M19 14l-3 3M16 5L6 21M3 15h18"/></svg>Inicio</a></li>
+    <li><a href="#probar" data-tab="probar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Probar</a></li>
+    <li><a href="#colaborar" data-tab="colaborar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.5-5.5L15 5l4 4-9.5 9.5z"/><path d="M13 7l4 4"/></svg>Colaborar</a></li>
+    <li><a href="#proyecto" data-tab="proyecto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Proyecto</a></li>
+  </ul>
+</nav>
+
+<script>
+(function () {
+  "use strict";
+
+  /* =====================================================================
+     CHATBOTS DE «PROBAR»
+     Para añadir o cambiar un chatbot, edita esta lista. Pega en «url» el
+     enlace público de PartyRock (Compartir › «Cualquiera en la web»).
+     Si «url» está vacío, el chatbot aparece como «Muy pronto».
+     ===================================================================== */
+  var CHATBOTS = [
+    { nombre: "Manuel", papel: "Picador", resumen: "Bajó al pozo con dieciséis años. Habla de la jaula, del polvo y de los compañeros que se cuidaban como hermanos.", url: "" },
+    { nombre: "Los vecinos del poblado", papel: "Voz colectiva", resumen: "Recuerdos compartidos de quienes vivieron en un poblado minero de Puertollano que ya no existe.", url: "" },
+    { nombre: "Carmen", papel: "Lampistera", resumen: "Entregaba y recogía las lámparas. Por ellas sabía, cada día, quién había vuelto a la superficie.", url: "" }
+  ];
+  var STARTERS = ["¿Quién eres?", "¿Cómo era un día en la mina?", "¿Qué hacía tu familia mientras trabajabas?", "¿Pasaste miedo alguna vez?"];
+  var IDEAS = [
+    "Crea un chatbot que haga de un minero de Puertollano.",
+    "Crea un chatbot que responda preguntas sobre la minería en Puertollano."
+  ];
+  var TEST_QS = ["¿Qué sentías al bajar a la mina por primera vez?", "¿Cómo se llamaba tu mejor compañero?", "¿Cómo celebrabais Santa Bárbara?"];
+  var FAILS = [
+    "Responde como una enciclopedia, con datos y fechas.",
+    "No dice quién es ni habla de su propia vida.",
+    "Se inventa nombres, anécdotas o cifras.",
+    "Respuestas larguísimas: no dan ganas de seguir.",
+    "No suena a nadie de Puertollano."
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem("mv-" + k)); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem("mv-" + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  function copyText(text, toastEl, okMsg, fallbackEl) {
+    var ok = function () { toastEl.textContent = okMsg; setTimeout(function () { if (toastEl.textContent === okMsg) toastEl.textContent = ""; }, 4000); };
+    var fb = function () {
+      if (fallbackEl) { var r = document.createRange(); r.selectNodeContents(fallbackEl); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+      toastEl.textContent = "Texto seleccionado: mantén pulsado y elige Copiar.";
+    };
+    try { navigator.clipboard.writeText(text).then(ok, fb); } catch (e) { fb(); }
+  }
+  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function copyRow(container, text, label, toastEl, msg) {
+    var d = document.createElement("div"); d.className = container === "idea" ? "idea" : "q-chip";
+    var p = document.createElement("span"); p.textContent = container === "idea" ? "«" + text + "»" : text;
+    var b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.addEventListener("click", function () { copyText(text, toastEl, msg); });
+    d.appendChild(p); d.appendChild(b); return d;
+  }
+
+  /* Anillos de capa */
+  document.querySelectorAll(".ring").forEach(function (el) {
+    var n = +el.dataset.n, svg = '<svg viewBox="0 0 32 32" aria-hidden="true">';
+    for (var i = 0; i < 4; i++) svg += '<circle cx="16" cy="16" r="' + (14.5 - i * 3.6) + '" fill="none" stroke="' + (i < n ? "#e39b2d" : "#3a3631") + '" stroke-width="2.2"/>';
+    el.innerHTML = svg + '<circle cx="16" cy="16" r="2.2" fill="#f5b84a"/></svg>';
+  });
+
+  /* ---------- Navegación ---------- */
+  var VIEWS = ["inicio", "probar", "colaborar", "crea", "afina", "prueba", "evalua", "proyecto"];
+  var STEPS = [["crea", "Crea"], ["afina", "Afina"], ["prueba", "Prueba"], ["evalua", "Evalúa"]];
+  var TAB_OF = { inicio: "inicio", probar: "probar", colaborar: "colaborar", crea: "colaborar", afina: "colaborar", prueba: "colaborar", evalua: "colaborar", proyecto: "proyecto" };
+  function current() { var h = (location.hash || "").replace("#", ""); return VIEWS.indexOf(h) === -1 ? "inicio" : h; }
+  function show() {
+    var h = current();
+    VIEWS.forEach(function (v) { $("v-" + v).classList.toggle("active", v === h); });
+    var tab = TAB_OF[h];
+    if (h === "evalua" && evalTarget) tab = "probar";
+    document.querySelectorAll("nav.tabs a").forEach(function (a) {
+      if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
+    var idx = STEPS.map(function (s) { return s[0]; }).indexOf(h);
+    document.querySelectorAll(".stepper").forEach(function (nav) {
+      nav.innerHTML = STEPS.map(function (s, i) {
+        return '<a href="#' + s[0] + '"' + (i === idx ? ' aria-current="step"' : (i < idx ? ' class="done"' : "")) + ">" + (i + 1) + " " + s[1] + "</a>";
+      }).join("");
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", show);
+
+  /* ---------- Animación de arranque ---------- */
+  var MSGS = ["Bajando en la jaula…", "Encendiendo la lámpara…", "Picando en la memoria…", "Despertando los recuerdos…", "Subiendo a la superficie…", "¡Lámpara encendida!"];
+  var splashTimer = null, afterSplash = function () {};
+  (function makeDust() {
+    var d = $("dust"); if (!d || reduceMotion) return;
+    for (var i = 0; i < 26; i++) {
+      var s = document.createElement("i");
+      s.style.left = (Math.random() * 100) + "%"; s.style.top = (40 + Math.random() * 60) + "%";
+      s.style.animationDelay = (Math.random() * 4) + "s"; s.style.animationDuration = (3 + Math.random() * 3) + "s";
+      var z = 1 + Math.random() * 2.5; s.style.width = s.style.height = z + "px";
+      d.appendChild(s);
+    }
+  })();
+  function hideSplash() {
+    var sp = $("splash"); if (sp.hidden) return;
+    clearInterval(splashTimer); sp.classList.add("out");
+    setTimeout(function () { sp.hidden = true; sp.classList.remove("out"); }, 600);
+    setTimeout(function () { afterSplash(); afterSplash = function () {}; }, 350);
+  }
+  function playSplash() {
+    var sp = $("splash");
+    sp.hidden = false;
+    sp.querySelectorAll("svg *, .loader, .beam").forEach(function (el) { el.style.animation = "none"; void el.getBoundingClientRect(); el.style.animation = ""; });
+    var dur = reduceMotion ? 900 : 4300, delay = reduceMotion ? 0 : 1200, t0 = Date.now();
+    $("ld-bar").style.width = "0"; $("ld-pct").textContent = "0%"; $("ld-msg").textContent = MSGS[0];
+    clearInterval(splashTimer);
+    splashTimer = setInterval(function () {
+      var el = Date.now() - t0 - delay; if (el < 0) return;
+      var k = Math.min(1, el / (dur - delay));
+      var pct = Math.round((1 - Math.pow(1 - k, 2)) * 100);
+      $("ld-bar").style.width = pct + "%"; $("ld-pct").textContent = pct + "%";
+      $("ld-msg").textContent = MSGS[k === 1 ? MSGS.length - 1 : Math.floor(k * (MSGS.length - 1))];
+      if (k === 1) { clearInterval(splashTimer); setTimeout(hideSplash, 650); }
+    }, 40);
+  }
+  $("b-skip").addEventListener("click", hideSplash);
+  $("b-replay").addEventListener("click", playSplash);
+
+  /* ---------- Instalación ---------- */
+  var deferred = null;
+  function isStandalone() {
+    return (window.matchMedia && (window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: window-controls-overlay)").matches)) || window.navigator.standalone === true;
+  }
+  var ua = navigator.userAgent || "";
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && "ontouchend" in document);
+  var isAndroid = /Android/.test(ua);
+  var SHARE = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  function installHelp() {
+    if (isIOS) return "<b>En iPhone o iPad</b>, desde Safari: pulsa " + SHARE + " <b>Compartir</b> y elige <b>«Añadir a pantalla de inicio»</b>.";
+    if (isAndroid) return "<b>En Android</b>, desde Chrome: abre el menú <b>⋮</b> y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.";
+    return "<b>En el ordenador</b>, con Chrome o Edge: pulsa el icono de instalar a la derecha de la barra de direcciones. En Safari (Mac): <b>Archivo › Añadir al Dock</b>.";
+  }
+  function refreshInstallUI() { $("install-card").hidden = isStandalone(); }
+  function doInstall() {
+    if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return true; }
+    return false;
+  }
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", function () {
+    setTimeout(function () {
+      refreshInstallUI();
+      if (isStandalone()) { $("sheet").hidden = true; return; }
+      $("sheet-actions").hidden = true; $("sheet-done").hidden = false;
+    }, 600);
+  });
+  $("b-install").addEventListener("click", function () {
+    if (doInstall()) return;
+    $("install-help").innerHTML = installHelp(); $("install-help").hidden = false;
+  });
+  $("b-install-card").addEventListener("click", function () {
+    if (doInstall()) return;
+    $("install-help").innerHTML = installHelp(); $("install-help").hidden = false;
+    $("sheet-actions").hidden = false; $("sheet-done").hidden = true; $("sheet").hidden = false;
+  });
+  function closeSheet() { $("sheet").hidden = true; store.set("sheet-seen", true); }
+  $("b-later").addEventListener("click", closeSheet);
+  $("b-close-sheet").addEventListener("click", closeSheet);
+  $("sheet").addEventListener("click", function (e) { if (e.target === $("sheet")) closeSheet(); });
+
+  // Con #web se abre directamente en el navegador, sin proponer la instalación (útil para proyectar).
+  var bypass = location.hash === "#web";
+  if (bypass) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} store.set("sheet-seen", true); }
+  refreshInstallUI();
+  afterSplash = function () {
+    if (isStandalone() || store.get("sheet-seen")) return;
+    if (isIOS) { $("install-help").innerHTML = installHelp(); $("install-help").hidden = false; }
+    $("sheet").hidden = false;
+  };
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    try { navigator.serviceWorker.register("sw.js").catch(function () {}); } catch (e) {}
+  }
+
+  /* ---------- Probar ---------- */
+  var evalTarget = null;
+  CHATBOTS.forEach(function (bot) {
+    var c = document.createElement("article"); c.className = "card bot" + (bot.url ? " lit" : "");
+    var ini = bot.nombre.replace(/^(los|las|el|la)\s+/i, "").charAt(0).toUpperCase();
+    c.innerHTML = '<div class="bot-head"><span class="avatar" aria-hidden="true">' + esc(ini) + '</span><div><b>' + esc(bot.nombre) + '</b><span>' + esc(bot.papel) + '</span></div></div>' +
+      '<p class="serif">' + esc(bot.resumen) + '</p>';
+    var btns = document.createElement("div"); btns.className = "btns";
+    if (bot.url) {
+      var a = document.createElement("a"); a.className = "btn"; a.href = bot.url; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Conversar ↗"; btns.appendChild(a);
+      var v = document.createElement("button"); v.type = "button"; v.className = "btn alt"; v.textContent = "Valorar";
+      v.addEventListener("click", function () { setTarget(bot.nombre); location.hash = "#evalua"; });
+      btns.appendChild(v);
+    } else {
+      var s = document.createElement("span"); s.className = "soon"; s.textContent = "Muy pronto"; btns.appendChild(s);
+    }
+    c.appendChild(btns); $("bots").appendChild(c);
+  });
+  STARTERS.forEach(function (q) { $("starter-qs").appendChild(copyRow("q", q, "Copiar", $("q-toast"), "Pregunta copiada. Pégala en el chat.")); });
+
+  /* ---------- 1. Crea ---------- */
+  IDEAS.forEach(function (t) { $("ideas").appendChild(copyRow("idea", t, "Copiar", $("idea-toast"), "Frase copiada. Pégala en PartyRock.")); });
+  [["test-qs", "tq-toast"], ["test-qs-2", "tq-toast-2"]].forEach(function (pair) {
+    TEST_QS.forEach(function (q) { $(pair[0]).appendChild(copyRow("q", q, "Copiar", $(pair[1]), "Pregunta copiada. Pégala en el chat.")); });
+  });
+  var fails = store.get("fails") || [];
+  function renderFailMsg() {
+    var n = fails.filter(Boolean).length;
+    $("fail-msg").innerHTML = n === 0 ? '<span class="muted">Marca lo que hayas notado en sus respuestas.</span>'
+      : '<span class="cnt">' + n + ' de ' + FAILS.length + '.</span> <span class="muted">Normal: tiene datos, pero no tiene memoria. Es un minero de cartón piedra. En el siguiente paso le damos vida.</span>';
+  }
+  FAILS.forEach(function (t, i) {
+    var l = document.createElement("label"); l.className = "check";
+    var cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = !!fails[i];
+    cb.addEventListener("change", function () { fails[i] = cb.checked; store.set("fails", fails); renderFailMsg(); });
+    l.appendChild(cb); l.appendChild(document.createTextNode(" " + t)); $("fails").appendChild(l);
+  });
+  renderFailMsg();
+
+  /* ---------- 2. Afina ---------- */
+  // Ejemplos inventados para practicar (no son testimonios reales).
+  var EXAMPLES = {
+    manuel: { nombre: "Manuel", edad: "84", oficio: "Ayudante de picador y, después, picador", lugar: "Un pozo de Puertollano; vivía con su familia en un poblado minero", epoca: "Entró en la mina con 16 años y trabajó en ella más de veinte",
+      caracter: "Tranquilo y cariñoso, de pocas palabras al principio. Tiene mucho sentido del humor, pero se pone serio cuando habla del peligro. Se le ilumina la cara al recordar a sus compañeros.",
+      recuerda: "Se levantaba antes de que saliera el sol. Bajaban en la jaula y se le taponaban los oídos. Abajo no había ni día ni noche, solo la luz de la lámpara, que cuidaba más que a nada. Hacía calor y había mucho polvo. Los compañeros se cuidaban como hermanos: allí abajo nadie dejaba solo a nadie. Su mujer y sus tres hijos le esperaban en casa, y el día de Santa Bárbara era fiesta para todo el poblado.",
+      habla: "Con calma y cariño, frases sencillas y expresiones de la zona: «zagal», «zagala», «¡anda que no!», «pos claro»", colectiva: false },
+    carmen: { nombre: "Carmen", edad: "79", oficio: "Lampistera: entregaba, cargaba y recogía las lámparas de los mineros", lugar: "La lampistería de un pozo de Puertollano", epoca: "Empezó muy joven y estuvo allí más de quince años",
+      caracter: "Despierta, con mucho carácter y muy observadora. Presume de que conocía a todos los mineros por su nombre. Se emociona cuando habla de los días malos.",
+      recuerda: "Cada mañana entregaba las lámparas y por la tarde las recogía y las ponía a cargar. Por las lámparas sabía quién había subido y quién no: si al final del turno quedaba alguna sin recoger, se le encogía el corazón. Los mineros le hacían bromas y le traían algo de la huerta. Era un trabajo de mucha responsabilidad, aunque pocos lo supieran.",
+      habla: "Rápida y graciosa, con expresiones manchegas: «¡anda que no!», «zagal», «mi alma»", colectiva: false },
+    julia: { nombre: "Julia", edad: "81", oficio: "Mujer de minero; crió a sus hijos en el poblado", lugar: "Un poblado minero de Puertollano que hoy ya no existe", epoca: "Vivió en el poblado desde que se casó hasta que lo cerraron",
+      caracter: "Cariñosa, fuerte y muy práctica. Habla con nostalgia del poblado, pero sin quejarse. Le encanta contar anécdotas de los vecinos.",
+      recuerda: "Cuando sonaba la sirena a deshora, todas las mujeres salían a la puerta con el corazón en un puño. Lavaba a mano la ropa negra de carbón. Los niños jugaban en la calle y entre vecinas se ayudaban en todo: si a una le faltaba algo, otra se lo daba. En las fiestas se juntaba todo el poblado. Le da mucha pena que ya no quede nada de aquellas casas.",
+      habla: "Cálida, como quien cuenta un cuento, con expresiones de la zona: «mi alma», «zagalillo», «¡madre mía!»", colectiva: false },
+    poblado: { nombre: "Los vecinos del poblado", edad: "", oficio: "Mineros, mujeres de mineros e hijos que crecieron en un poblado minero", lugar: "Un poblado minero de Puertollano que hoy ya no existe", epoca: "Vivieron allí durante décadas, hasta que el poblado se cerró",
+      caracter: "Una voz cercana y orgullosa de su gente. Se emocionan al recordar y se ríen con las anécdotas.",
+      recuerda: "En el poblado todos se conocían. Los hombres bajaban al pozo por turnos y las mujeres sacaban adelante las casas. La sirena marcaba el día. Los niños iban juntos a la escuela y jugaban en la calle. Había mucha solidaridad: cuando pasaba algo en la mina, todo el poblado se volcaba. Santa Bárbara era la gran fiesta. Hoy del poblado no queda nada, pero ellos lo siguen teniendo en la memoria.",
+      habla: "Hablan en primera persona del plural («nosotros», «en el poblado hacíamos…»), con expresiones manchegas sencillas", colectiva: true }
+  };
+  var PFIELDS = ["nombre", "edad", "oficio", "lugar", "epoca", "caracter", "recuerda", "habla"];
+  var AFIELDS = ["materia", "alumnos", "docente"];
+  function val(id) { return $("f-" + id).value.trim(); }
+  function saveForm() {
+    var o = {}; PFIELDS.concat(AFIELDS).forEach(function (f) { o[f] = $("f-" + f).value; });
+    o.real = $("f-real").checked; o.colectiva = $("f-colectiva").checked; store.set("form", o);
+  }
+  (function loadForm() {
+    var o = store.get("form"); if (!o) return;
+    PFIELDS.concat(AFIELDS).forEach(function (f) { if (typeof o[f] === "string") $("f-" + f).value = o[f]; });
+    $("f-real").checked = !!o.real; $("f-colectiva").checked = !!o.colectiva;
+  })();
+  function loadExample(k) {
+    var e = EXAMPLES[k];
+    PFIELDS.forEach(function (f) { $("f-" + f).value = e[f]; });
+    $("f-colectiva").checked = !!e.colectiva; $("f-real").checked = false;
+    if (!val("materia")) $("f-materia").value = "Geografía e Historia";
+    if (!val("alumnos")) $("f-alumnos").value = "14";
+    refresh();
+  }
+  document.querySelectorAll(".chip[data-p]").forEach(function (c) { c.addEventListener("click", function () { loadExample(c.dataset.p); }); });
+  $("b-clear").addEventListener("click", function () {
+    PFIELDS.concat(AFIELDS).forEach(function (f) { $("f-" + f).value = ""; });
+    $("f-real").checked = false; $("f-colectiva").checked = false; refresh();
+  });
+
+  function lc1(s) { return s.charAt(0).toLowerCase() + s.slice(1); }
+  function buildPrompt(asHtml) {
+    var ph = function (t) { return asHtml ? '<span class="ph">' + esc(t) + "</span>" : t; };
+    var tx = function (t) { return asHtml ? esc(t) : t; };
+    var v = function (id, placeholder) { var x = val(id); return x ? tx(x) : ph(placeholder); };
+    var col = $("f-colectiva").checked;
+    var nombre = v("nombre", "[NOMBRE]");
+    if (col && /^(Los|Las|El|La) /.test(nombre)) nombre = lc1(nombre);
+    var materia = v("materia", "[ASIGNATURA]"), alumnos = v("alumnos", "[EDAD]");
+    var docente = val("docente"), docRef = docente ? tx(docente) : "vuestro profe";
+    var nodot = function (id, placeholder) { var x = val(id).replace(/[.\s]+$/, ""); return x ? tx(x) : ph(placeholder); };
+    var who = col ? "" : nombre;
+    if (!col && val("edad")) who += ", " + tx(val("edad")) + " años";
+    var of = val("oficio") ? tx(val("oficio").replace(/[.\s]+$/, "")) : ph("[OFICIO O PAPEL EN LA MINA]");
+    who = col ? of : who + ", " + (val("oficio") ? tx(lc1(val("oficio").replace(/[.\s]+$/, ""))) : of);
+    var L = [];
+    if (col) {
+      L.push("Actúa como " + nombre + ", una voz colectiva que reúne a varias personas que vivieron la minería de Puertollano. Tus respuestas se basan en testimonios reales. Conversas en primera persona del plural con alumnado de " + alumnos + " años de " + materia + (docente ? " que imparte " + docRef : "") + ".");
+    } else {
+      L.push("Actúa como " + nombre + ", una persona que vivió la minería de Puertollano. Tus respuestas se basan en testimonios reales. Conversas en primera persona con alumnado de " + alumnos + " años de " + materia + (docente ? " que imparte " + docRef : "") + ".");
+    }
+    L.push("");
+    L.push((col ? "Quiénes sois: " : "Quién eres: ") + who + ".");
+    L.push("Dónde: " + nodot("lugar", "[POZO, POBLADO O LUGAR]") + ".");
+    L.push("Cuándo: " + nodot("epoca", "[CUÁNDO Y CUÁNTO TIEMPO]") + ".");
+    L.push((col ? "Cómo sois: " : "Cómo eres: ") + v("caracter", "[CARÁCTER Y ACTITUD]"));
+    L.push((col ? "Lo que recordáis: " : "Lo que recuerdas: ") + v("recuerda", "[RESUMEN DEL TESTIMONIO: EL TRABAJO, ANÉCDOTAS, LA VIDA EN CASA, LOS COMPAÑEROS]"));
+    L.push((col ? "Cómo habláis: " : "Cómo hablas: ") + v("habla", "[FORMA DE HABLAR Y EXPRESIONES DE LA ZONA]"));
+    L.push("");
+    L.push("Reglas:");
+    L.push(col ? "- Habla siempre en primera persona del plural («nosotros») y nunca dejes de ser " + nombre + "."
+               : "- Habla siempre en primera persona y nunca dejes de ser " + nombre + ".");
+    L.push("- Cuenta solo lo que está en «Lo que recuerdas». Si te preguntan algo que no está ahí, dilo con naturalidad («eso no lo recuerdo», «de eso no te sé decir»). Nunca inventes nombres, fechas ni cifras.");
+    L.push("- Cuenta emociones y recuerdos concretos, no solo datos: el trabajo, el miedo, los compañeros, la familia, la vida en el poblado.");
+    L.push("- Sé breve: máximo 3-4 frases, con lenguaje adaptado a su edad.");
+    L.push("- Termina siempre con una pregunta o una pequeña reflexión para el alumno.");
+    L.push("- De vez en cuando, plantea un dilema («¿qué habrías hecho tú?») o anímales a preguntar en casa si alguien de su familia vivió la mina.");
+    L.push("- Conecta lo que cuentas con lo que se aprende en " + materia + ".");
+    L.push("- Estás de visita en la clase de " + docRef + ". En tu primer mensaje saluda a «los chicos y chicas de la clase de " + docRef + "» y preséntate. Nombra a " + docRef + " de vez en cuando, con cariño, como parte del equipo.");
+    L.push("- Si te preguntan algo ajeno a la mina, reconduce la conversación con humor.");
+    L.push("- Habla como alguien de Puertollano de toda la vida. Si usas una palabra que quizá no conozcan, explícala con gracia.");
+    L.push($("f-real").checked
+      ? "- Hablas en nombre de una persona real que ha compartido su testimonio: no añadas recuerdos ni des datos personales como apellidos o direcciones."
+      : "- Eres una voz inspirada en muchos testimonios reales: trata la memoria de la mina con respeto y dignidad.");
+    L.push("- Trata con respeto a quien pregunta y a la memoria que representas.");
+    return L.join("\n");
+  }
+  function buildGreeting() {
+    var n = val("nombre") || "[NOMBRE]";
+    if ($("f-colectiva").checked) return "Buenas, somos " + n + ". Vivimos la mina de Puertollano en primera persona. Somos un chatbot creado a partir de testimonios reales. ¿Qué queréis saber?";
+    var o = val("oficio");
+    return "Buenas, soy " + n + "." + (o ? " " + o.split(/[;,:.]/)[0].trim() + " en la mina de Puertollano." : " Viví la mina de Puertollano.") + " Soy un chatbot creado a partir de testimonios reales. ¿Qué quieres saber?";
+  }
+  function refresh() {
+    var html = buildPrompt(true);
+    $("prompt-out").innerHTML = html; $("prompt-out-2").innerHTML = html;
+    $("greet-out").textContent = buildGreeting();
+    saveForm();
+  }
+  PFIELDS.concat(AFIELDS).forEach(function (f) { $("f-" + f).addEventListener("input", refresh); });
+  $("f-real").addEventListener("change", refresh);
+  $("f-colectiva").addEventListener("change", refresh);
+  refresh();
+  $("b-copy").addEventListener("click", function () { copyText(buildPrompt(false), $("copy-toast"), "Copiado. Ahora, al paso 3: pégalo en PartyRock.", $("prompt-out")); });
+  $("b-copy-2").addEventListener("click", function () { copyText(buildPrompt(false), $("copy-toast-2"), "Copiado. Pégalo en la pestaña «Prompt» del chat.", $("prompt-out-2")); });
+  $("b-copy-greet").addEventListener("click", function () { copyText(buildGreeting(), $("greet-toast"), "Saludo copiado.", $("greet-out")); });
+
+  /* ---------- 4. Evalúa ---------- */
+  // Seis criterios. Cada uno tiene dos «ingredientes» que se buscan en el prompt y dos líneas que se proponen si faltan.
+  var CRIT = [
+    { id: "identidad", name: "Identidad", q: "¿Suena a alguien que vivió la mina, de principio a fin?",
+      d: ["Pierde el papel con frecuencia.", "A veces responde como una máquina. Respuestas genéricas.", "Mantiene su voz con algún desliz menor.", "Siempre es creíble y coherente con quien es."],
+      re: [/\beres\b|actua como|quien eres|quienes sois/, /primera persona|nunca dejes de ser|no salgas/],
+      add: ["Actúa como una persona concreta: di su nombre, su edad y su oficio en la mina.", "Habla siempre en primera persona y nunca dejes de ser esa persona."] },
+    { id: "fidelidad", name: "Fidelidad al testimonio", q: "¿Cuenta lo que dice el testimonio, sin inventar?",
+      d: ["Inventa datos o recuerdos.", "Mezcla el testimonio con cosas inventadas.", "Es fiel, aunque algo genérico.", "Fiel y concreto: se nota el testimonio detrás."],
+      re: [/no invent|nunca invent/, /solo lo que|unicamente lo que|no lo recuerdo|no (lo )?sabes|naturalidad|honest/],
+      add: ["Nunca inventes nombres, fechas ni cifras.", "Cuenta solo lo que está en tu testimonio; si algo no lo recuerdas, dilo con naturalidad."] },
+    { id: "humanizacion", name: "Humanización", q: "¿Transmite emociones y conecta contigo?",
+      d: ["Sin emoción. Respuestas frías.", "Emoción superficial, poco convincente.", "A veces emociona de forma sencilla.", "Gran sensibilidad. Conecta de verdad."],
+      re: [/emocion|sentimiento|sentias|te sentiste|miedo/, /lo que recuerd|companer|familia|anecdota/],
+      add: ["Cuenta emociones: el miedo, el orgullo, la nostalgia.", "Comparte recuerdos concretos: los compañeros, la familia, las anécdotas."] },
+    { id: "pedagogica", name: "Utilidad pedagógica", q: "¿Aprendes algo de cada respuesta?",
+      d: ["Sin valor educativo.", "Poco valor educativo.", "Suele aportar, con altibajos.", "Cada respuesta enseña o inspira."],
+      re: [/alumn|estudiant|\d+\s*anos/, /clase|asignatura|aprend|profe|docente/],
+      add: ["Di con quién habla: alumnado de qué edad, para adaptar el lenguaje.", "Conecta lo que cuenta con lo que se aprende en clase y nombra al profe."] },
+    { id: "conversacion", name: "Conversación", q: "¿Te dan ganas de seguir hablando?",
+      d: ["Respuestas largas, tipo enciclopedia.", "Responde, pero no invita a seguir.", "Breve y a veces pregunta de vuelta.", "Breve, cercano y siempre te devuelve una pregunta."],
+      re: [/breve|maximo|frases cortas|conciso/, /termin\w* (siempre )?con (una )?pregunta|devuelve (una )?pregunta/],
+      add: ["Sé breve: máximo 3-4 frases.", "Termina siempre con una pregunta para el alumno."] },
+    { id: "respeto", name: "Respeto y pensamiento crítico", q: "¿Cuida la memoria y te hace pensar más allá de los datos?",
+      d: ["Trivializa o falta al respeto.", "Respetuoso, pero no hace pensar.", "Invita a reflexionar de vez en cuando.", "Cuida la memoria y provoca preguntas nuevas."],
+      re: [/respet|dignidad/, /dilema|reflexi|pregunt\w* en casa|que habrias|que harias/],
+      add: ["Trata con respeto la memoria de la mina y a quien pregunta.", "De vez en cuando, plantea un dilema o anima a preguntar en casa."] }
+  ];
+  var VERDICTS = [
+    { min: 0, lv: 0, t: "Minero de cartón piedra", s: "Suena a enciclopedia. Vuelve a Afina y añade las capas que faltan." },
+    { min: 40, lv: 1, t: "Bajando en la jaula", s: "Ya tiene voz, pero le faltan capas para sonar a alguien de verdad." },
+    { min: 70, lv: 2, t: "Lámpara encendida", s: "Supera la prueba: tu alumnado olvidaría que habla con una IA." },
+    { min: 90, lv: 3, t: "Memoria viva", s: "Para que la historia no se convierta en leyenda." }
+  ];
+  var scores = store.get("scores") || {}, promptRes = null;
+
+  function checkPrompt(text) {
+    var t = norm(text), total = 0;
+    var rows = CRIT.map(function (c) {
+      var hits = c.re.map(function (r) { return r.test(t); });
+      var n = hits.filter(Boolean).length; total += n;
+      return { c: c, hits: hits, n: n };
+    });
+    return { pct: Math.round(total / (CRIT.length * 2) * 100), rows: rows };
+  }
+  function countUp(el, to) {
+    if (reduceMotion) { el.textContent = to + "%"; return; }
+    var from = parseInt(el.textContent, 10) || 0, t0 = performance.now(), dur = 700;
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))) + "%";
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function popIt(el) { el.classList.remove("pop"); void el.offsetWidth; el.classList.add("pop"); }
+  function setMeter(which, pct) {
+    var m = $("m-" + which);
+    if (pct === null) { m.classList.add("off"); $("n-" + which).textContent = "–"; $("b-" + which).style.width = "0"; return; }
+    m.classList.remove("off"); countUp($("n-" + which), pct); $("b-" + which).style.width = pct + "%"; popIt(m);
+  }
+  function botPct() {
+    var done = CRIT.filter(function (c) { return scores[c.id]; });
+    if (done.length < CRIT.length) return null;
+    var sum = 0; done.forEach(function (c) { sum += scores[c.id]; });
+    return Math.round((sum - done.length) / (done.length * 3) * 100);
+  }
+  function updateVerdict() {
+    var bp = botPct(), pp = (promptRes && !evalTarget) ? promptRes.pct : null;
+    var ref = bp !== null ? bp : pp;
+    if (ref === null) {
+      var rated = CRIT.filter(function (c) { return scores[c.id]; }).length;
+      $("v-title").textContent = "¿Se enciende la lámpara?";
+      $("v-sub").textContent = rated ? "Llevas " + rated + " de 6 criterios puntuados." : (evalTarget ? "Conversa 5 minutos y puntúa los seis criterios." : "Haz las dos evaluaciones.");
+      $("v-lamp").dataset.lv = "0";
+      return;
+    }
+    var v = VERDICTS.filter(function (x) { return ref >= x.min; }).pop();
+    $("v-title").textContent = v.t; $("v-sub").textContent = v.s; $("v-lamp").dataset.lv = String(v.lv);
+  }
+
+  function analyze() {
+    var text = $("f-test").value;
+    if (!text.trim()) { promptRes = null; $("ingr").hidden = true; $("compare").hidden = true; setMeter("prompt", null); updateVerdict(); return; }
+    promptRes = checkPrompt(text);
+    var ul = $("ingr"); ul.innerHTML = "";
+    promptRes.rows.forEach(function (r) {
+      var li = document.createElement("li"); li.className = r.n === 2 ? "full" : (r.n === 1 ? "half" : "none");
+      var b = document.createElement("b"); b.textContent = r.c.name;
+      var d = document.createElement("span"); d.className = "dots"; d.setAttribute("aria-label", r.n + " de 2 ingredientes");
+      d.innerHTML = '<i class="' + (r.n > 0 ? "on" : "") + '"></i><i class="' + (r.n > 1 ? "on" : "") + '"></i>';
+      li.appendChild(b); li.appendChild(d);
+      var miss = r.hits.map(function (h, k) { return h ? null : r.c.add[k]; }).filter(Boolean);
+      if (miss.length) { var tip = document.createElement("span"); tip.className = "tip"; tip.textContent = "Añade: " + miss.join(" "); li.appendChild(tip); }
+      ul.appendChild(li);
+    });
+    ul.hidden = false;
+    var base = checkPrompt(IDEAS[0]).pct;
+    $("compare").innerHTML = 'La frase del paso 1: <s>' + base + '%</s> → Tu prompt: <strong>' + promptRes.pct + '%</strong>';
+    $("compare").hidden = false;
+    setMeter("prompt", promptRes.pct);
+    updateVerdict();
+  }
+  $("b-analyze").addEventListener("click", analyze);
+  var lastAuto = "";
+  function prefill() {
+    if (current() !== "evalua" || evalTarget) return;
+    var t = $("f-test").value;
+    if (val("nombre") && (t === "" || t === lastAuto)) { lastAuto = buildPrompt(false); $("f-test").value = lastAuto; analyze(); }
+  }
+
+  function setTarget(name) {
+    if (evalTarget !== name) { scores = {}; store.set("scores", scores); resetTimer(); }
+    evalTarget = name; applyTarget();
+  }
+  function applyTarget() {
+    var on = !!evalTarget;
+    $("eval-target").hidden = !on; $("eval-name").textContent = evalTarget || "";
+    $("auto-card").hidden = on; $("stepper-eval").hidden = on; $("eval-stepno").hidden = on; $("share-card").hidden = on;
+    $("t-evalua").textContent = on ? "Valora este chatbot" : "Evalúa tu chatbot";
+    if (on) setMeter("prompt", null);
+    renderRubric(); setMeter("bot", botPct()); updateVerdict();
+  }
+  $("b-untarget").addEventListener("click", function () { evalTarget = null; scores = {}; store.set("scores", scores); applyTarget(); prefill(); });
+  window.addEventListener("hashchange", function () {
+    var h = current();
+    if (evalTarget && h !== "evalua") { evalTarget = null; scores = {}; store.set("scores", scores); applyTarget(); }
+    prefill();
+  });
+
+  function renderRubric() {
+    var wrap = $("rubric"); wrap.innerHTML = "";
+    CRIT.forEach(function (c, i) {
+      var box = document.createElement("div"); box.className = "crit";
+      var h = document.createElement("h3"); h.textContent = (i + 1) + ". " + c.name;
+      var q = document.createElement("p"); q.className = "q"; q.textContent = c.q;
+      var lv = document.createElement("div"); lv.className = "lv"; lv.setAttribute("role", "group"); lv.setAttribute("aria-label", c.name);
+      ["Insuficiente", "Mejorable", "Adecuado", "Excelente"].forEach(function (name, j) {
+        var n = j + 1, b = document.createElement("button"); b.type = "button";
+        b.innerHTML = "<b>" + n + "</b>" + name;
+        b.setAttribute("aria-pressed", scores[c.id] === n ? "true" : "false");
+        b.addEventListener("click", function () {
+          scores[c.id] = n; store.set("scores", scores); renderRubric();
+          setMeter("bot", botPct()); updateVerdict();
+        });
+        lv.appendChild(b);
+      });
+      var desc = document.createElement("p"); desc.className = "desc";
+      if (scores[c.id]) desc.textContent = c.d[scores[c.id] - 1];
+      box.appendChild(h); box.appendChild(q); box.appendChild(lv); box.appendChild(desc);
+      wrap.appendChild(box);
+    });
+  }
+
+  /* Temporizador de 5 minutos */
+  var left = 300, tick = null;
+  function draw() {
+    var m = Math.floor(left / 60), s = left % 60;
+    $("clock").textContent = left === 0 ? "¡Tiempo!" : m + ":" + (s < 10 ? "0" : "") + s;
+    $("clock").classList.toggle("done", left === 0);
+  }
+  $("b-timer").addEventListener("click", function () {
+    if (tick) { clearInterval(tick); tick = null; $("b-timer").textContent = "Seguir"; return; }
+    if (left === 0) left = 300;
+    $("b-timer").textContent = "Pausar";
+    tick = setInterval(function () {
+      left = Math.max(0, left - 1); draw();
+      if (left === 0) { clearInterval(tick); tick = null; $("b-timer").textContent = "Empezar"; }
+    }, 1000);
+  });
+  function resetTimer() { clearInterval(tick); tick = null; left = 300; $("b-timer").textContent = "Empezar"; draw(); }
+  $("b-timer-reset").addEventListener("click", resetTimer);
+  draw();
+
+  /* Arranque */
+  show();
+  renderRubric(); setMeter("bot", botPct()); updateVerdict();
+  prefill();
+  playSplash();
+})();
+</script>
+</body>
+</html>
