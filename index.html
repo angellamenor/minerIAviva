@@ -100,7 +100,7 @@ h3 { font-size: 1.12rem; letter-spacing: -.005em; }
 /* Fotografías */
 figure { margin: 0; display: grid; gap: .6rem; }
 figure img { display: block; width: 100%; height: auto; filter: grayscale(.35) sepia(.12) contrast(1.05); }
-figcaption { font-size: .92rem; line-height: 1.45; color: var(--muted); max-width: 70ch; }
+figcaption { font-size: .92rem; line-height: 1.45; color: var(--muted); max-width: none; }
 figcaption b { font-weight: 500; color: var(--soft); }
 
 /* Inicio */
@@ -210,6 +210,25 @@ footer.site nav { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 footer.site a { color: var(--muted); text-decoration: none; }
 footer.site a:hover { color: var(--ink); }
 
+/* Roles de participación */
+.roles { display: grid; gap: 1.6rem; }
+.roles-head { display: grid; gap: .6rem; max-width: 760px; }
+.roles-grid { display: grid; gap: 1.1rem; }
+@media (min-width: 900px) { .roles-grid { grid-template-columns: repeat(3, 1fr); } }
+.rcard { border: 1.5px solid var(--ink); border-top-width: 5px; padding: 1.4rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .7rem; background: var(--paper); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.rcard:hover { border-top-color: var(--lamp); transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.07); }
+.rtop { display: flex; justify-content: space-between; align-items: center; }
+.rnum { font-family: var(--sans); font-weight: 500; font-size: 1.9rem; letter-spacing: -.02em; color: var(--lamp); line-height: 1; }
+.ricon { width: 44px; height: 44px; border-radius: 50%; background: var(--night); color: var(--lamp); display: grid; place-items: center; }
+.ricon svg { width: 22px; height: 22px; }
+.rcard h3 { font-size: 1.3rem; }
+.rcard .feel { font-style: italic; color: var(--soft); line-height: 1.35; margin-top: -.3rem; }
+.rcard > p:not(.feel) { color: var(--soft); font-size: 1.02rem; line-height: 1.45; }
+.rhow { background: #f6f3ee; padding: .8rem .9rem; display: grid; gap: .3rem; font-size: .98rem; line-height: 1.4; color: var(--soft); }
+.rhow b { font-family: var(--sans); font-size: .66rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--lamp-deep); }
+.rhow ul { margin: 0; padding-left: 1.1rem; display: grid; gap: .15rem; }
+.rcard .applink { margin-top: auto; padding-top: .4rem; }
+
 /* Materiales: repositorio */
 .repo { display: grid; gap: 1.3rem; border-top: 2px solid var(--ink); padding-top: 1.6rem; scroll-margin-top: 110px; }
 .repo-head { display: grid; gap: 1rem; }
@@ -278,7 +297,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
           <a class="btn" href="#participa" data-go="participa">Quiero participar</a>
         </div>
       </div>
-      <figure style="margin-bottom:clamp(3rem,7vw,5rem)"><img src="img/mineros-puertollano.jpg" alt="Fotografía antigua de una cuadrilla de mineros con cascos, lámparas y palas, con la cara manchada de carbón." width="880" height="495" loading="lazy"><figcaption><b>Mineros de Puertollano.</b> Trabajadores de la minería del carbón en la cuenca minera de Puertollano. Fecha y autoría pendientes de confirmar. Fuente: <a href="https://www.puertollano.es/151-anos-de-mineria-de-puertollano-en-una-exposicion-fotografica-en-el-museo-etnologico/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a>.</figcaption></figure>
+      <figure style="margin-bottom:clamp(3rem,7vw,5rem)"><img src="img/mineros-puertollano.jpg" alt="Fotografía antigua de una cuadrilla de mineros con cascos, lámparas y palas, con la cara manchada de carbón." width="880" height="495" loading="lazy"><figcaption><b>Mineros de Puertollano.</b> Trabajadores de la minería del carbón en la cuenca minera de Puertollano. Fuente: <a href="https://www.puertollano.es/151-anos-de-mineria-de-puertollano-en-una-exposicion-fotografica-en-el-museo-etnologico/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a>.</figcaption></figure>
     </div>
   </section>
 
@@ -406,36 +425,43 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
     </section>
 
     <div class="wrap" style="display:grid;gap:clamp(2.8rem,6vw,4.5rem)">
-      <article class="role">
-        <div class="side"><h2>Aportar información</h2><p class="feel">Lo que viviste, o lo que te contaron en casa, merece quedarse.</p></div>
-        <div class="body">
-          <p>Ofrece tu testimonio, el de tu familia o el de tus seres queridos. Lo recogemos con rigor y respeto, y cuidamos tu privacidad y tus datos.</p>
-          <p class="aula"><b>Cómo lo recogemos:</b> buscaremos juntos la forma más cómoda de registrarlo, ya sea con una entrevista, en audio o vídeo, por escrito o reuniendo documentación y fotografías.</p>
+      <section class="roles" aria-labelledby="h-roles">
+        <div class="roles-head">
+          <p class="label">Tres formas de participar</p>
+          <h2 id="h-roles">Los roles de participación</h2>
+          <p class="soft">Puedes asumir uno o varios. Cada uno cuida la memoria de la mina de una manera distinta.</p>
         </div>
-      </article>
-
-      <article class="role">
-        <div class="side"><h2>Creador</h2><p class="feel">Haz que la memoria responda.</p></div>
-        <div class="body">
-          <p>Crea chatbots que den voz a los testimonios, para que todos podamos hablar con estas personas. Usamos la IA con ética, para cuidar las historias y nunca para sustituir a quien las vivió. <b style="font-weight:500">No hacen falta conocimientos informáticos.</b></p>
-          <p class="aula"><b>Cómo se crean:</b> los chatbots se pueden crear de forma individual o en equipo, en colaboración con el alumnado.</p>
-          <a class="applink" href="app/#colaborar">Empieza en la app: Colaborar</a>
+        <div class="roles-grid">
+          <article class="rcard">
+            <div class="rtop"><span class="rnum">01</span><span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/></svg></span></div>
+            <h3>Aportar información</h3>
+            <p class="feel">Lo que viviste, o lo que te contaron en casa, merece quedarse.</p>
+            <p>Ofrece tu testimonio, el de tu familia o el de tus seres queridos. Lo recogemos con rigor y respeto, cuidando tu privacidad y tus datos.</p>
+            <div class="rhow"><b>Cómo</b><p>Entrevista, audio, vídeo, por escrito, o reuniendo documentos y fotografías. Lo buscamos juntos.</p></div>
+            <a class="applink" href="#contacto" data-go="contacto">Ofrecer un testimonio</a>
+          </article>
+          <article class="rcard">
+            <div class="rtop"><span class="rnum">02</span><span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8v4M10 10h4"/></svg></span></div>
+            <h3>Creador</h3>
+            <p class="feel">Haz que la memoria responda.</p>
+            <p>Crea chatbots que den voz a los testimonios. Usamos la IA con ética, para cuidar las historias y nunca para sustituir a quien las vivió.</p>
+            <div class="rhow"><b>Cómo</b><p>Solo o en equipo con tu alumnado, con la app en cuatro pasos. No hacen falta conocimientos informáticos.</p></div>
+            <a class="applink" href="app/#crea">Crear en la app</a>
+          </article>
+          <article class="rcard">
+            <div class="rtop"><span class="rnum">03</span><span class="ricon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span></div>
+            <h3>Validador</h3>
+            <p class="feel">Que cada palabra sea fiel a quien nos la contó.</p>
+            <p>Habla con los chatbots, contrasta lo que dicen con los testimonios y distingue lo que se recuerda de lo que se puede demostrar.</p>
+            <div class="rhow"><b>En el aula</b><ul>
+              <li>Entrevistar al chatbot y compararlo con el testimonio.</li>
+              <li>Cazar errores, anacronismos o inventos.</li>
+              <li>Contrastarlo con lo que recuerdan en casa.</li>
+            </ul></div>
+            <a class="applink" href="app/#probar">Probar y valorar en la app</a>
+          </article>
         </div>
-      </article>
-
-      <article class="role">
-        <div class="side"><h2>Validador</h2><p class="feel">Que cada palabra sea fiel a quien nos la contó.</p></div>
-        <div class="body">
-          <p>Contrasta la información y ayuda a distinguir entre lo que se recuerda, lo que se interpreta y lo que se puede demostrar.</p>
-          <p>O pruébalos directamente: habla con los chatbots y comprueba que se comportan bien.</p>
-          <div class="aula"><b>Ideas para el aula:</b><ul style="margin:.3rem 0 0;padding-left:1.2rem;display:grid;gap:.25rem">
-            <li>Preparar en grupo una entrevista al chatbot y comparar sus respuestas con el testimonio original.</li>
-            <li>Buscar errores, anacronismos o respuestas inventadas.</li>
-            <li>Contrastar lo que cuenta el chatbot con lo que recuerdan los mayores de casa.</li>
-          </ul></div>
-          <a class="applink" href="app/#probar">Pruébalos y puntúalos en la app</a>
-        </div>
-      </article>
+      </section>
 
       <section id="materiales" class="repo" aria-labelledby="h-mat">
         <div class="repo-head">
@@ -449,7 +475,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
         <div class="repo-filters" role="group" aria-label="Filtrar por tipo" id="repo-filters"></div>
         <div class="repo-grid" id="repo-grid" aria-live="polite"></div>
         <p class="small" id="repo-empty" hidden>No hay materiales con ese filtro todavía.</p>
-        <p class="soft">¿Tienes familiares mineros? ¿Una entrevista, un audio, un recuerdo escrito? <a href="#contacto" data-go="contacto">Envíanoslo</a> y lo sumamos.</p>
+        <p class="soft" style="max-width:none;margin-bottom:clamp(2.5rem,6vw,4rem)">¿Tienes familiares mineros? ¿Una entrevista, un audio, un recuerdo escrito? <a href="#contacto" data-go="contacto">Envíanoslo</a> y lo sumamos.</p>
       </section>
     </div>
   </section>
