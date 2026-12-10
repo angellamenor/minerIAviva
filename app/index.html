@@ -276,6 +276,33 @@ nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-
 .ficha .layers i.on { background: var(--lamp); border-color: var(--lamp); box-shadow: 0 0 6px rgba(227,155,45,.6); }
 .ficha.empty b { color: var(--muted); font-weight: 500; }
 .lead { color: #d9d3c8; }
+/* Chat en directo */
+.live { display: grid; grid-template-columns: 62px 1fr; gap: 10px 14px; align-items: center; text-decoration: none; color: var(--ink); border-radius: 20px; padding: 16px; background: linear-gradient(135deg, #2e2316, #191817 65%); border: 1px solid rgba(227,155,45,.7); box-shadow: 0 0 30px rgba(227,155,45,.12); }
+.live b { display: block; font-size: 1.08rem; }
+.live span span { color: var(--muted); font-size: .9rem; }
+.live em { grid-column: 2; justify-self: start; font-style: normal; background: var(--lamp); color: #121212; border-radius: 999px; padding: 8px 12px; font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.duo { display: flex; }
+.duo i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 700; color: var(--lamp-hi); background: #2a241d; border: 2px solid var(--lamp); }
+.duo i + i { margin-left: -14px; background: #1e1b17; color: #f4f1ea; border-color: #f4f1ea; }
+.chat-head { display: grid; grid-template-columns: 28px auto 1fr; gap: 12px; align-items: center; }
+.chat-head h2 { font-size: 1.2rem; }
+.back { color: var(--lamp-hi); text-decoration: none; font-size: 2rem; line-height: 1; }
+.msgs { display: flex; flex-direction: column; gap: 8px; min-height: 40vh; padding-bottom: 8px; }
+.msg { max-width: 86%; border-radius: 18px; padding: 10px 14px; font-size: .98rem; line-height: 1.45; }
+.msg p { margin: 0; }
+.msg .who { display: block; font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 2px; }
+.msg.bot { align-self: flex-start; background: var(--surface2); border: 1px solid var(--line); border-bottom-left-radius: 6px; }
+.msg.bot.antonio .who { color: var(--lamp-hi); }
+.msg.bot.rafael { background: #1c1a17; }
+.msg.bot.rafael .who { color: #e9e4da; }
+.msg.me { align-self: flex-end; background: var(--lamp); color: #121212; border-bottom-right-radius: 6px; }
+.msg.typing i { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+.msg.typing i:nth-child(2) { animation-delay: .2s; } .msg.typing i:nth-child(3) { animation-delay: .4s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.composer { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr auto; gap: 8px; background: var(--bg); padding: 8px 0; }
+.composer .btn { padding: 12px 18px; }
+.composer .btn:disabled { opacity: .5; }
+#v-chat .note { text-align: center; }
 .qchips { display: flex; flex-wrap: wrap; gap: 8px; }
 .linkrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .tiny { font-size: .8rem; color: var(--muted); }
@@ -343,6 +370,11 @@ nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-
 <section class="view" id="v-probar" aria-labelledby="t-probar">
   <p class="kick">Probar</p>
   <h2 id="t-probar">Habla con la memoria de la mina</h2>
+  <a class="live" href="#chat">
+    <span class="duo" aria-hidden="true"><i>A</i><i>R</i></span>
+    <span><b>Antonio y Rafael</b><span>Dos niños de la barriada de Asdrúbal. Estamos en 1956.</span></span>
+    <em>Hablar ahora</em>
+  </a>
   <div class="lst" id="bots"></div>
   <div class="card">
     <h3>Pregúntale, por ejemplo</h3>
@@ -492,6 +524,22 @@ nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-
   <p class="tiny" id="share-line">¿Lámpara encendida? <a href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=GALCiT482kuDLf9RVyIcO6uMHRtMurpAmSjMfNq9ZN5UNUlKWUtaS05QTTBZRkVXVVJWSTZDNE83UC4u" target="_blank" rel="noopener">Envíanos tu chatbot ↗</a></p>
 </section>
 
+<!-- CHAT -->
+<section class="view" id="v-chat" aria-labelledby="t-chat">
+  <div class="chat-head">
+    <a href="#probar" class="back" aria-label="Volver a Probar">‹</a>
+    <span class="duo" aria-hidden="true"><i>A</i><i>R</i></span>
+    <div><h2 id="t-chat">Antonio y Rafael</h2><span class="muted small">Barriada de Asdrúbal · 1956 · 10 años</span></div>
+  </div>
+  <p class="tiny">Es un chatbot hecho con los recuerdos reales de dos vecinos de Asdrúbal. Puede equivocarse. No escribas datos personales.</p>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="qchips" id="chat-starters"></div>
+  <form class="composer" id="composer" autocomplete="off">
+    <input type="text" id="chat-in" maxlength="500" placeholder="Escribe tu pregunta…" aria-label="Tu pregunta">
+    <button type="submit" class="btn" id="chat-send" aria-label="Enviar">Enviar</button>
+  </form>
+</section>
+
 <!-- PROYECTO -->
 <section class="view" id="v-proyecto" aria-labelledby="t-proyecto">
   <p class="kick">El proyecto</p>
@@ -562,9 +610,9 @@ nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-
   });
 
   /* ---------- Navegación ---------- */
-  var VIEWS = ["inicio", "probar", "crea", "afina", "prueba", "evalua", "proyecto"];
+  var VIEWS = ["inicio", "probar", "chat", "crea", "afina", "prueba", "evalua", "proyecto"];
   var STEPS = [["crea", "Crea"], ["afina", "Afina"], ["prueba", "Prueba"], ["evalua", "Evalúa"]];
-  var TAB_OF = { inicio: "inicio", probar: "probar", crea: "colaborar", afina: "colaborar", prueba: "colaborar", evalua: "colaborar", proyecto: "proyecto" };
+  var TAB_OF = { inicio: "inicio", probar: "probar", chat: "probar", crea: "colaborar", afina: "colaborar", prueba: "colaborar", evalua: "colaborar", proyecto: "proyecto" };
   var evalTarget = null;
   function current() { var h = (location.hash || "").replace("#", ""); if (h === "colaborar") h = "crea"; return VIEWS.indexOf(h) === -1 ? "inicio" : h; }
   function show() {
@@ -697,6 +745,49 @@ nav.tabs a[aria-current="page"] { color: var(--lamp-hi); background: var(--lamp-
     b.addEventListener("click", function () { copyText(q, $("q-toast"), "Copiada. Pégala en el chat."); });
     $("starter-qs").appendChild(b);
   });
+
+  /* ---------- Chat en directo ---------- */
+  /* Pega aquí la dirección de tu Worker de Cloudflare (termina en .workers.dev). */
+  var CHAT = { endpoint: "https://mineriaviva-chat.angel-222.workers.dev/", bot: "antonio-rafael-1956" };
+  var CHAT_HELLO = "**Antonio:** ¡Hola! Somos Antonio y Rafael. Tenemos diez años y vivimos en la barriada de Asdrúbal. **Rafael:** Estamos en 1956. ¿Qué quieres saber de nosotros?";
+  var CHAT_STARTERS = ["¿A qué jugáis?", "¿Cómo es vuestra escuela?", "¿Qué hacéis los domingos?", "¿Qué es el trenaje?", "¿Sabéis lo que es un móvil?"];
+  var convo = [{ role: "assistant", content: CHAT_HELLO }], busy = false;
+  function chatBubbles(text, who) {
+    var parts = [], re = /\*\*(Antonio|Rafael):\*\*/g, m, lastName = null, lastIdx = 0;
+    while ((m = re.exec(text))) { if (lastName || text.slice(lastIdx, m.index).trim()) parts.push([lastName, text.slice(lastIdx, m.index)]); lastName = m[1]; lastIdx = re.lastIndex; }
+    parts.push([lastName, text.slice(lastIdx)]);
+    return parts.filter(function (p) { return p[1].trim(); }).map(function (p) {
+      var body = esc(p[1].trim()).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+      return '<div class="msg ' + who + (p[0] ? " " + p[0].toLowerCase() : "") + '">' + (p[0] ? "<b class=\"who\">" + p[0] + "</b>" : "") + "<p>" + body + "</p></div>";
+    }).join("");
+  }
+  function renderChat(typing) {
+    var html = convo.map(function (m) { return m.role === "user" ? '<div class="msg me"><p>' + esc(m.content) + "</p></div>" : chatBubbles(m.content, "bot"); }).join("");
+    if (typing) html += '<div class="msg bot typing"><p><i></i><i></i><i></i></p></div>';
+    if (!CHAT.endpoint) html += '<p class="note">El chat se está terminando de conectar. ¡Muy pronto podrás hablar con ellos!</p>';
+    $("msgs").innerHTML = html;
+    $("chat-starters").hidden = convo.length > 1 || !CHAT.endpoint;
+    var last = $("msgs").lastElementChild; if (last) last.scrollIntoView({ block: "end", behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  function sendChat(text) {
+    text = (text || "").trim();
+    if (!text || busy || !CHAT.endpoint) return;
+    busy = true; $("chat-send").disabled = true;
+    convo.push({ role: "user", content: text.slice(0, 500) }); $("chat-in").value = ""; renderChat(true);
+    fetch(CHAT.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bot: CHAT.bot, messages: convo.slice(-12) }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) { convo.push({ role: "assistant", content: d.reply || "**Antonio:** Uy, no te he oído bien. **Rafael:** ¿Lo repites?" }); })
+      .catch(function () { convo.push({ role: "assistant", content: "**Rafael:** Parece que se ha ido la luz en la barriada… **Antonio:** Prueba otra vez dentro de un rato." }); })
+      .then(function () { busy = false; $("chat-send").disabled = false; renderChat(false); if (window.matchMedia("(pointer:fine)").matches) $("chat-in").focus(); });
+  }
+  CHAT_STARTERS.forEach(function (q) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = q;
+    b.addEventListener("click", function () { sendChat(q); }); $("chat-starters").appendChild(b);
+  });
+  $("composer").addEventListener("submit", function (e) { e.preventDefault(); sendChat($("chat-in").value); });
+  if (!CHAT.endpoint) { $("chat-in").disabled = true; $("chat-send").disabled = true; }
+  renderChat(false);
+  window.addEventListener("hashchange", function () { if (current() === "chat") renderChat(false); });
 
   /* ---------- 1. Crea ---------- */
   (function () {
