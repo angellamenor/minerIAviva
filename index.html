@@ -269,7 +269,7 @@ footer.site a:hover { color: var(--ink); }
 .mat.featured .mat-actions { margin-top: .6rem; }
 .mat.featured .mat-actions .btn { padding: .75rem 1.2rem; font-size: .74rem; }
 .guia-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem 2rem; z-index: 1; }
-.guia-cover b { font-family: var(--sans); font-weight: 600; font-size: clamp(4rem, 10vw, 7.5rem); letter-spacing: .06em; line-height: .9; color: var(--lamp); }
+.guia-cover b { font-family: var(--sans); font-weight: 600; font-size: clamp(3.4rem, 5.6vw, 5rem); letter-spacing: .06em; line-height: .9; color: var(--lamp); }
 .guia-cover small { font-family: var(--sans); font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; color: #fff; margin-top: .9rem; }
 @media (max-width: 700px) { .mat.featured { flex-direction: column; } .mat.featured .mat-cover { width: 100%; min-height: 190px; } }
 dialog.viewer { border: 0; padding: 0; width: min(960px, 94vw); background: #000; }
@@ -481,7 +481,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
           <div style="display:grid;gap:.6rem">
             <p class="label">Materiales</p>
             <h2 id="h-mat">Empápate de la historia</h2>
-            <p class="soft">La guía para crear chatbots, ocho documentos para trabajar en el aula con los testimonios y vídeos para conocer la mina antes de darle voz. Lo iremos ampliando a lo largo del curso.</p>
+            <p class="soft">La guía para crear chatbots, nueve documentos para trabajar en el aula con los testimonios y las imágenes y vídeos para conocer la mina antes de darle voz. Lo iremos ampliando a lo largo del curso.</p>
           </div>
           <input type="search" id="repo-q" class="repo-search" placeholder="Buscar en los materiales…" aria-label="Buscar en los materiales">
         </div>
@@ -576,7 +576,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
 const MATERIALES = [
   { tipo: "video", titulo: "«Recuerdos»", descripcion: "Corto documental en homenaje a los mineros de Puertollano.", autor: "José Antonio Cuadrado Recuero", fecha: "2026", youtube: "YKzgkGAaEOw" },
   { tipo: "video", titulo: "La construcción de la barriada (1945-1967)", descripcion: "Plano animado que explica cómo fue creciendo la barriada entre 1945 y 1967.", autor: "BISCAM 3D", fecha: "Diciembre 2026", youtube: "OhCkq2wXxtk" },
-  { tipo: "guia", destacado: true, titulo: "Dar voz a la memoria", descripcion: "La guía para crear un chatbot a partir de un testimonio, paso a paso y sin conocimientos informáticos. Empieza por aquí.", autor: "MinerIA viva", fecha: "2026", archivo: "guia-chatbots-mineria-viva.pdf" },
+  { tipo: "guia", titulo: "Dar voz a la memoria", descripcion: "La guía para crear un chatbot a partir de un testimonio, paso a paso y sin conocimientos informáticos. Empieza por aquí.", autor: "MinerIA viva", fecha: "2026", archivo: "guia-chatbots-mineria-viva.pdf" },
   { tipo: "aula", titulo: "El mundo de la mina", descripcion: "Para empezar: los lugares, una línea de tiempo, los oficios, las palabras y cómo elegir un perfil.", autor: "Introducción", duracion: "12 diapositivas", archivo: "materiales/00-el-mundo-de-la-mina.pdf", imagen: "materiales/00-el-mundo-de-la-mina-cover.jpg" },
   { tipo: "aula", titulo: "¿Cómo vivía un niño en Asdrúbal?", descripcion: "La plaza, los juegos de cada temporada, la escuela, los domingos y la riada de 1960.", autor: "Perfil 1", duracion: "16 diapositivas", archivo: "materiales/01-nino-en-asdrubal.pdf", imagen: "materiales/01-nino-en-asdrubal-cover.jpg" },
   { tipo: "aula", titulo: "¿Cómo era ser docente en Asdrúbal?", descripcion: "La maestra de los más pequeños y el maestro de los chicos: cartillas, secciones y experimentos.", autor: "Perfil 2", duracion: "19 diapositivas", archivo: "materiales/02-docente-en-asdrubal.pdf", imagen: "materiales/02-docente-en-asdrubal-cover.jpg" },
@@ -584,7 +584,8 @@ const MATERIALES = [
   { tipo: "aula", titulo: "¿Cómo era trabajar en la superficie?", descripcion: "Las cribas y la lampistería: treinta y cinco años en la mina sin picar carbón.", autor: "Perfil 4", duracion: "16 diapositivas", archivo: "materiales/04-cribas-y-lampisteria.pdf", imagen: "materiales/04-cribas-y-lampisteria-cover.jpg" },
   { tipo: "aula", titulo: "¿Cómo era ser minero del plomo en El Horcajo?", descripcion: "Del campo con seis años a zafrero, y de ahí a una mina de carbón en Alemania.", autor: "Perfil 5", duracion: "18 diapositivas", archivo: "materiales/05-minero-del-plomo-el-horcajo.pdf", imagen: "materiales/05-minero-del-plomo-el-horcajo-cover.jpg" },
   { tipo: "aula", titulo: "¿Cómo era ser minero del carbón en La Batosa?", descripcion: "Dos amigos, vagones, calor, compañerismo y una mina «como una gata».", autor: "Perfil 6", duracion: "14 diapositivas", archivo: "materiales/06-minero-del-carbon-la-batosa.pdf", imagen: "materiales/06-minero-del-carbon-la-batosa-cover.jpg" },
-  { tipo: "aula", titulo: "¿Cómo era ser mujer en el mundo minero?", descripcion: "Cribas, partos, escuelas, labores y riadas: las que no bajaban al pozo, pero sostenían todo lo demás.", autor: "Perfil 7", duracion: "14 diapositivas", archivo: "materiales/07-mujeres-en-el-mundo-minero.pdf", imagen: "materiales/07-mujeres-en-el-mundo-minero-cover.jpg" }
+  { tipo: "aula", titulo: "¿Cómo era ser mujer en el mundo minero?", descripcion: "Cribas, partos, escuelas, labores y riadas: las que no bajaban al pozo, pero sostenían todo lo demás.", autor: "Perfil 7", duracion: "14 diapositivas", archivo: "materiales/07-mujeres-en-el-mundo-minero.pdf", imagen: "materiales/07-mujeres-en-el-mundo-minero-cover.jpg" },
+  { tipo: "aula", titulo: "Asdrúbal en imágenes", descripcion: "La plaza, la iglesia, las escuelas, una clase de niñas y las procesiones: los lugares de los que hablan los testimonios.", autor: "Imágenes", duracion: "17 diapositivas", archivo: "materiales/08-asdrubal-en-imagenes.pdf", imagen: "materiales/08-asdrubal-en-imagenes-cover.jpg" }
 ];
 
 (function () {
@@ -595,7 +596,7 @@ const MATERIALES = [
     "aula": { nombre: "Material de aula", tag: "Material de aula", icon: '<path d="M3 5h18v12H3z"/><path d="M8 21h8M12 17v4"/>' },
     "guia": { nombre: "Guías", tag: "Guía", icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>' }
   };
-  const ORDER = ["guia", "aula", "testimonio-texto", "testimonio-audio", "video"];
+  const ORDER = ["guia", "video", "aula", "testimonio-texto", "testimonio-audio"];
   const grid = document.getElementById("repo-grid"), q = document.getElementById("repo-q"), filters = document.getElementById("repo-filters");
   let filtro = "todos";
   const ic = (t) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TIPOS[t].icon + '</svg>';
@@ -609,7 +610,7 @@ const MATERIALES = [
   }
   function card(m) {
     const T = TIPOS[m.tipo]; if (!T) return "";
-    const cover = m.destacado && m.tipo === "guia" ? '<div class="guia-cover" aria-hidden="true"><b>GUÍA</b><small>' + esc(m.titulo) + '</small></div>' :
+    const cover = m.tipo === "guia" ? '<div class="guia-cover" aria-hidden="true"><b>GUÍA</b><small>' + esc(m.titulo) + '</small></div>' :
       m.imagen ? '<img class="plain" src="' + esc(m.imagen) + '" alt="" loading="lazy">' : (m.youtube ? '<img src="https://i.ytimg.com/vi/' + esc(m.youtube) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : ic(m.tipo));
     const meta = [m.autor, m.fecha, m.duracion].filter(Boolean).map(esc).join(" · ");
     let actions = "";
