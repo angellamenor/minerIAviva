@@ -244,7 +244,7 @@ footer.site a:hover { color: var(--ink); }
 .repo-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .mat { border: 1.5px solid var(--ink); display: flex; flex-direction: column; background: var(--paper); transition: transform .2s, box-shadow .2s; }
 .mat:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,.08); }
-.mat-cover { aspect-ratio: 16 / 8; background: var(--night); color: #fff; position: relative; overflow: hidden; display: grid; place-items: center; }
+.mat-cover { aspect-ratio: 16 / 9; background: var(--night); color: #fff; position: relative; overflow: hidden; display: grid; place-items: center; }
 .mat-cover img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(.4) brightness(.8); }
 .mat-cover svg { width: 46px; height: 46px; color: var(--lamp); }
 .mat-cover::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 85% 0%, rgba(227,155,45,.3), transparent 55%); pointer-events: none; }
@@ -260,6 +260,18 @@ footer.site a:hover { color: var(--ink); }
 .mat.soon .mat-cover { background: #f4f1ec; color: var(--muted); }
 .mat.soon .mat-cover svg { color: #bdb7ae; }
 .mat.soon .mat-tag { background: #e3dfd8; color: var(--muted); }
+.mat-cover img.plain { filter: none; }
+.mat.featured { grid-column: 1 / -1; flex-direction: row; border-width: 2px; }
+.mat.featured .mat-cover { aspect-ratio: auto; width: 44%; min-height: 250px; flex: none; }
+.mat.featured .mat-body { padding: 1.6rem 1.8rem; gap: .6rem; justify-content: center; }
+.mat.featured .mat-body h3 { font-size: 1.45rem; }
+.mat.featured .mat-body p { font-size: 1.08rem; }
+.mat.featured .mat-actions { margin-top: .6rem; }
+.mat.featured .mat-actions .btn { padding: .75rem 1.2rem; font-size: .74rem; }
+.guia-cover { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding: 1.5rem 2rem; z-index: 1; }
+.guia-cover b { font-family: var(--sans); font-weight: 600; font-size: clamp(4rem, 10vw, 7.5rem); letter-spacing: .06em; line-height: .9; color: var(--lamp); }
+.guia-cover small { font-family: var(--sans); font-size: .74rem; letter-spacing: .32em; text-transform: uppercase; color: #fff; margin-top: .9rem; }
+@media (max-width: 700px) { .mat.featured { flex-direction: column; } .mat.featured .mat-cover { width: 100%; min-height: 190px; } }
 dialog.viewer { border: 0; padding: 0; width: min(960px, 94vw); background: #000; }
 dialog.viewer::backdrop { background: rgba(0,0,0,.8); }
 dialog.viewer iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
@@ -469,7 +481,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
           <div style="display:grid;gap:.6rem">
             <p class="label">Materiales</p>
             <h2 id="h-mat">Empápate de la historia</h2>
-            <p class="soft">Testimonios, vídeos y guías para conocer la mina antes de darle voz. Lo iremos ampliando a lo largo del curso.</p>
+            <p class="soft">La guía para crear chatbots, ocho documentos para trabajar en el aula con los testimonios y vídeos para conocer la mina antes de darle voz. Lo iremos ampliando a lo largo del curso.</p>
           </div>
           <input type="search" id="repo-q" class="repo-search" placeholder="Buscar en los materiales…" aria-label="Buscar en los materiales">
         </div>
@@ -556,6 +568,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
    Para añadir uno, copia un bloque y cámbialo. Tipos:
      "testimonio-texto"  → archivo: "materiales/xxx.pdf" (o .txt, .docx)
      "testimonio-audio"  → archivo: "materiales/xxx.mp3"  (se escucha aquí mismo)
+     "aula"              → archivo: "materiales/xxx.pdf", imagen: portada (material de aula)
      "video"             → youtube: "ID del vídeo"         (se ve aquí mismo)
      "guia"              → archivo: "xxx.pdf"
    Campos opcionales: autor, fecha, duracion, imagen (portada).
@@ -563,7 +576,15 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
 const MATERIALES = [
   { tipo: "video", titulo: "«Recuerdos»", descripcion: "Corto documental en homenaje a los mineros de Puertollano.", autor: "José Antonio Cuadrado Recuero", fecha: "2026", youtube: "YKzgkGAaEOw" },
   { tipo: "video", titulo: "La construcción de la barriada (1945-1967)", descripcion: "Plano animado que explica cómo fue creciendo la barriada entre 1945 y 1967.", autor: "BISCAM 3D", fecha: "Diciembre 2026", youtube: "OhCkq2wXxtk" },
-  { tipo: "guia", titulo: "Dar voz a la memoria", descripcion: "Guía paso a paso para crear un chatbot a partir de un testimonio. Sin conocimientos informáticos.", autor: "MinerIA viva", fecha: "2026", archivo: "guia-chatbots-mineria-viva.pdf" }
+  { tipo: "guia", destacado: true, titulo: "Dar voz a la memoria", descripcion: "La guía para crear un chatbot a partir de un testimonio, paso a paso y sin conocimientos informáticos. Empieza por aquí.", autor: "MinerIA viva", fecha: "2026", archivo: "guia-chatbots-mineria-viva.pdf" },
+  { tipo: "aula", titulo: "El mundo de la mina", descripcion: "Para empezar: los lugares, una línea de tiempo, los oficios, las palabras y cómo elegir un perfil.", autor: "Introducción", duracion: "12 diapositivas", archivo: "materiales/00-el-mundo-de-la-mina.pdf", imagen: "materiales/00-el-mundo-de-la-mina-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo vivía un niño en Asdrúbal?", descripcion: "La plaza, los juegos de cada temporada, la escuela, los domingos y la riada de 1960.", autor: "Perfil 1", duracion: "16 diapositivas", archivo: "materiales/01-nino-en-asdrubal.pdf", imagen: "materiales/01-nino-en-asdrubal-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era ser docente en Asdrúbal?", descripcion: "La maestra de los más pequeños y el maestro de los chicos: cartillas, secciones y experimentos.", autor: "Perfil 2", duracion: "19 diapositivas", archivo: "materiales/02-docente-en-asdrubal.pdf", imagen: "materiales/02-docente-en-asdrubal-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era vivir en la barriada de Asdrúbal?", descripcion: "Las casas de la empresa, la Cope, el botiquín, el casino y los bailes.", autor: "Perfil 3", duracion: "17 diapositivas", archivo: "materiales/03-vivir-en-la-barriada.pdf", imagen: "materiales/03-vivir-en-la-barriada-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era trabajar en la superficie?", descripcion: "Las cribas y la lampistería: treinta y cinco años en la mina sin picar carbón.", autor: "Perfil 4", duracion: "16 diapositivas", archivo: "materiales/04-cribas-y-lampisteria.pdf", imagen: "materiales/04-cribas-y-lampisteria-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era ser minero del plomo en El Horcajo?", descripcion: "Del campo con seis años a zafrero, y de ahí a una mina de carbón en Alemania.", autor: "Perfil 5", duracion: "18 diapositivas", archivo: "materiales/05-minero-del-plomo-el-horcajo.pdf", imagen: "materiales/05-minero-del-plomo-el-horcajo-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era ser minero del carbón en La Batosa?", descripcion: "Dos amigos, vagones, calor, compañerismo y una mina «como una gata».", autor: "Perfil 6", duracion: "14 diapositivas", archivo: "materiales/06-minero-del-carbon-la-batosa.pdf", imagen: "materiales/06-minero-del-carbon-la-batosa-cover.jpg" },
+  { tipo: "aula", titulo: "¿Cómo era ser mujer en el mundo minero?", descripcion: "Cribas, partos, escuelas, labores y riadas: las que no bajaban al pozo, pero sostenían todo lo demás.", autor: "Perfil 7", duracion: "14 diapositivas", archivo: "materiales/07-mujeres-en-el-mundo-minero.pdf", imagen: "materiales/07-mujeres-en-el-mundo-minero-cover.jpg" }
 ];
 
 (function () {
@@ -571,9 +592,10 @@ const MATERIALES = [
     "testimonio-texto": { nombre: "Testimonios escritos", tag: "Testimonio · Texto", icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>' },
     "testimonio-audio": { nombre: "Audios", tag: "Testimonio · Audio", icon: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1"/><rect x="17" y="14" width="4" height="6" rx="1"/>' },
     "video": { nombre: "Vídeos", tag: "Vídeo", icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>' },
+    "aula": { nombre: "Material de aula", tag: "Material de aula", icon: '<path d="M3 5h18v12H3z"/><path d="M8 21h8M12 17v4"/>' },
     "guia": { nombre: "Guías", tag: "Guía", icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>' }
   };
-  const ORDER = ["testimonio-texto", "testimonio-audio", "video", "guia"];
+  const ORDER = ["guia", "aula", "testimonio-texto", "testimonio-audio", "video"];
   const grid = document.getElementById("repo-grid"), q = document.getElementById("repo-q"), filters = document.getElementById("repo-filters");
   let filtro = "todos";
   const ic = (t) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TIPOS[t].icon + '</svg>';
@@ -587,26 +609,24 @@ const MATERIALES = [
   }
   function card(m) {
     const T = TIPOS[m.tipo]; if (!T) return "";
-    const cover = m.imagen ? '<img src="' + esc(m.imagen) + '" alt="" loading="lazy">' : (m.youtube ? '<img src="https://i.ytimg.com/vi/' + esc(m.youtube) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : ic(m.tipo));
+    const cover = m.destacado && m.tipo === "guia" ? '<div class="guia-cover" aria-hidden="true"><b>GUÍA</b><small>' + esc(m.titulo) + '</small></div>' :
+      m.imagen ? '<img class="plain" src="' + esc(m.imagen) + '" alt="" loading="lazy">' : (m.youtube ? '<img src="https://i.ytimg.com/vi/' + esc(m.youtube) + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">' : ic(m.tipo));
     const meta = [m.autor, m.fecha, m.duracion].filter(Boolean).map(esc).join(" · ");
     let actions = "";
     if (m.tipo === "video") actions = '<button type="button" class="btn dark" data-video="' + esc(m.youtube) + '" data-title="' + esc(m.titulo) + '">▶ Ver vídeo</button>';
     else if (m.tipo === "testimonio-audio") actions = '<audio controls preload="none" src="' + esc(m.archivo) + '"></audio><a class="btn" href="' + esc(m.archivo) + '" download>Descargar</a>';
-    else actions = '<a class="btn dark" href="' + esc(m.archivo) + '" target="_blank" rel="noopener">' + (m.tipo === "guia" ? "Ver guía" : "Leer") + '</a><a class="btn" href="' + esc(m.archivo) + '" download>Descargar</a>';
-    return '<article class="mat"><div class="mat-cover"><span class="mat-tag">' + T.tag + '</span>' + cover + '</div>' +
+    else actions = '<a class="btn dark" href="' + esc(m.archivo) + '" target="_blank" rel="noopener">' + (m.tipo === "guia" ? "Ver guía" : m.tipo === "aula" ? "Abrir" : "Leer") + '</a><a class="btn" href="' + esc(m.archivo) + '" download>Descargar</a>';
+    return '<article class="mat' + (m.destacado ? ' featured' : '') + '"><div class="mat-cover"><span class="mat-tag">' + (m.destacado ? 'Empieza aquí' : T.tag) + '</span>' + cover + '</div>' +
       '<div class="mat-body"><h3>' + esc(m.titulo) + '</h3>' + (meta ? '<p class="mat-meta">' + meta + '</p>' : "") +
       '<p>' + esc(m.descripcion) + '</p><div class="mat-actions">' + actions + '</div></div></article>';
   }
-  const SOON = '<article class="mat soon"><div class="mat-cover"><span class="mat-tag">Muy pronto</span>' + ic("testimonio-audio") + '</div><div class="mat-body"><h3>Testimonios en texto y audio</h3><p>Las voces de quienes vivieron la mina, tal y como nos las contaron.</p></div></article>';
   function render() {
     const words = norm(q.value).split(/\s+/).filter(Boolean);
     const list = MATERIALES.filter(m => filtro === "todos" || m.tipo === filtro)
       .filter(m => { const h = norm([m.titulo, m.descripcion, m.autor, TIPOS[m.tipo] && TIPOS[m.tipo].tag].join(" ")); return words.every(w => h.includes(w)); })
       .sort((a, b) => ORDER.indexOf(a.tipo) - ORDER.indexOf(b.tipo));
-    const hasTestimonios = MATERIALES.some(m => m.tipo.startsWith("testimonio"));
-    const showSoon = !hasTestimonios && !words.length && (filtro === "todos" || filtro.startsWith("testimonio"));
-    grid.innerHTML = list.map(card).join("") + (showSoon ? SOON : "");
-    document.getElementById("repo-empty").hidden = list.length > 0 || showSoon;
+    grid.innerHTML = list.map(card).join("");
+    document.getElementById("repo-empty").hidden = list.length > 0;
   }
   filters.addEventListener("click", (e) => { const b = e.target.closest("[data-f]"); if (!b) return; filtro = b.dataset.f; renderFilters(); render(); });
   q.addEventListener("input", render);

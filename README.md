@@ -19,3 +19,7 @@ Cada vez que cambies algo dentro de `app/`, sube el número de `CACHE` en `app/s
 - `app/index.html#web` abre la app sin proponer la instalación (útil para proyectarla).
 
 Lo que escribe cada persona en la app se guarda solo en su navegador.
+
+## Materiales
+
+La sección Materiales (dentro de «¿Cómo participar?») se rellena desde la lista `MATERIALES`, al final de `index.html`. Los PDF de aula están en `materiales/`, cada uno con su portada (`-cover.jpg`). Tipos: `guia`, `aula`, `testimonio-texto`, `testimonio-audio` y `video`. Con `destacado: true` una ficha ocupa todo el ancho.
