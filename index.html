@@ -176,6 +176,13 @@ figcaption b { font-weight: 500; color: var(--soft); }
 .role .body { display: grid; gap: .9rem; align-content: start; }
 .role .aula { color: var(--soft); }
 .role .aula b { font-weight: 500; color: var(--ink); }
+.press { list-style: none; margin: .5rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem; }
+.press a { font-family: var(--sans); font-size: .8rem; font-weight: 600; text-decoration: none; color: var(--ink); border: 1px solid var(--rule); border-radius: 999px; padding: .35rem .8rem; display: inline-flex; gap: .4rem; align-items: center; }
+.press a::after { content: "↗"; color: var(--lamp); }
+.press a:hover { border-color: var(--lamp); }
+.news { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin-top: 1.6rem; font-family: var(--sans); font-size: .86rem; text-decoration: none; color: var(--ink); border-left: 3px solid var(--lamp); padding: .2rem 0 .2rem .9rem; }
+.news b { font-size: .7rem; letter-spacing: .22em; text-transform: uppercase; color: var(--lamp); }
+.news span::after { content: " →"; color: var(--lamp); }
 .applink { font-family: var(--sans); font-size: .82rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; }
 .applink::after { content: "→"; color: var(--lamp); }
 
@@ -309,6 +316,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
           <a class="btn dark" href="#que-es" data-go="que-es">Conocer el proyecto</a>
           <a class="btn" href="#participa" data-go="participa">Quiero participar</a>
         </div>
+        <a class="news" href="#medios" data-go="medios"><b>Novedad</b> Antonio y Rafael ya conversan en la app. <span>Así lo contaron los medios</span></a>
       </div>
       <figure style="margin-bottom:clamp(3rem,7vw,5rem)"><img src="img/mineros-puertollano.jpg" alt="Fotografía antigua de una cuadrilla de mineros con cascos, lámparas y palas, con la cara manchada de carbón." width="880" height="495" loading="lazy"><figcaption><b>Mineros de Puertollano.</b> Trabajadores de la minería del carbón en la cuenca minera de Puertollano. Fuente: <a href="https://www.puertollano.es/151-anos-de-mineria-de-puertollano-en-una-exposicion-fotografica-en-el-museo-etnologico/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a>.</figcaption></figure>
     </div>
@@ -360,6 +368,32 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
           <li><h3>Diciembre</h3><p>Arrancamos, y nos encontramos en el Día del Minero para compartir los primeros testimonios.</p></li>
           <li><h3>Diciembre a abril</h3><p>Cada centro recoge historias, crea chatbots y los lleva a clase.</p></li>
           <li><h3>Abril</h3><p>Lo mostramos todo y lo compartimos con el mundo.</p></li>
+        </ul>
+      </div>
+
+      <div id="medios" style="display:grid;gap:1.4rem">
+        <h2>En los medios</h2>
+        <ul class="rows">
+          <li><h3>11 de diciembre de 2026<br>Presentación de la app</h3><div><p>En el Museo de la Minería presentamos la app y el primer chatbot: Antonio y Rafael, dos niños de la barriada de Asdrúbal en 1956.</p>
+            <ul class="press">
+              <li><a href="https://www.puertollano.es/los-ninos-de-asdrubal-del-56-antonio-y-rafael-se-convierten-en-los-asistentes-virtuales-del-proyecto-educativo-mineria-viva/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a></li>
+              <li><a href="https://clmpress.com/n/2026/12/los-ninos-de-asdrubal-del-56-antonio-y-rafael-se-convierten-en-los-asistentes-virtuales-del-proyecto-educativo-mineria-viva/" target="_blank" rel="noopener">CLMPress</a></li>
+              <li><a href="https://www.youtube.com/watch?v=yK-79PPafC4" target="_blank" rel="noopener" data-video="yK-79PPafC4" data-title="Imás Televisión · 11 de diciembre de 2026">Imás Televisión (vídeo)</a></li>
+              <li><a href="https://www.lacomarcadepuertollano.com/puertollano/puertollano-ninos-asdrubal-56-antonio-rafael-convierten-asistentes-virtuales-proyecto-educativo-mineria-viva/20261211154148659141.html" target="_blank" rel="noopener">La Comarca de Puertollano</a></li>
+              <li><a href="https://www.lavozdepuertollano.es/web/contenido/comarca/los-ninos-de-asdrubal-del-56-antonio-y-rafael-se-convierten-en-los-asistentes-virtuales-del-proyecto-educativo-mineria-viva53112.html" target="_blank" rel="noopener">La Voz de Puertollano</a></li>
+              <li><a href="https://www.lanzadigital.com/provincia/puertollano/los-primeros-testimonios-de-mineria-viva-de-puertollano-ya-se-pueden-consultar-en-una-app/" target="_blank" rel="noopener">Lanza</a></li>
+              <li><a href="https://www.miciudadreal.es/2026/12/11/mineria-viva-recupera-con-ia-la-memoria-de-la-barriada-de-asdrubal-de-puertollano-chatbots-que-conversan-como-ninos-de-1956/" target="_blank" rel="noopener">MiCiudadReal</a></li>
+            </ul>
+            </div></li>
+          <li><h3>23 de octubre de 2026<br>Presentación del proyecto</h3><div><p>El Ayuntamiento de Puertollano y el CIFP Virgen de Gracia presentan MinerIA&nbsp;viva junto a los centros educativos que participan.</p>
+            <ul class="press">
+              <li><a href="https://www.puertollano.es/un-proyecto-educativo-de-ayuntamiento-y-cifp-virgen-gracia-salvaguardara-con-inteligencia-artificial-el-patrimonio-inmaterial-minero/" target="_blank" rel="noopener">Ayuntamiento de Puertollano</a></li>
+              <li><a href="https://cifpvirgendegracia.com/el-ayuntamiento-y-cifp-virgen-gracia-salvaguardara-con-inteligencia-artificial-el-patrimonio-inmaterial-minero/" target="_blank" rel="noopener">CIFP Virgen de Gracia</a></li>
+              <li><a href="https://www.lacomarcadepuertollano.com/puertollano/proyecto-ayuntamiento-puertollano-cifp-virgen-gracia-salvaguardara-inteligencia-artificial-patrimonio-inmaterial-minero/20261023123526653432.html" target="_blank" rel="noopener">La Comarca de Puertollano</a></li>
+              <li><a href="https://www.lanzadigital.com/provincia/puertollano/el-proyecto-educativo-mineria-viva-perpetuara-el-patrimonio-inmaterial-de-la-mineria-de-puertollano/" target="_blank" rel="noopener">Lanza</a></li>
+              <li><a href="https://www.miciudadreal.es/2026/10/23/el-proyecto-mineria-viva-recuperara-con-inteligencia-artificial-el-testimonio-de-los-antiguos-mineros-de-puertollano-y-sus-familias/" target="_blank" rel="noopener">MiCiudadReal</a></li>
+              <li><a href="https://teveras.es/puertollano-presenta-el-proyecto-mineria-viva/" target="_blank" rel="noopener">TeVerás (vídeo)</a></li>
+            </ul></div></li>
         </ul>
       </div>
     </div>
@@ -537,7 +571,7 @@ dialog.viewer button { font: inherit; font-weight: 600; letter-spacing: .1em; te
     const views = [...document.querySelectorAll('.view')];
     const names = views.map(v => v.dataset.view);
     // Direcciones antiguas o de la app que llevan a una parte de otra página
-    const ALIAS = { materiales: ['participa', 'materiales'], app: ['participa', 'la-app'], unete: ['contacto'] };
+    const ALIAS = { medios: ['que-es', 'medios'], materiales: ['participa', 'materiales'], app: ['participa', 'la-app'], unete: ['contacto'] };
     function show(name, push) {
       let anchor = null;
       if (ALIAS[name]) { anchor = ALIAS[name][1] || null; name = ALIAS[name][0]; }
@@ -633,8 +667,9 @@ const MATERIALES = [
   q.addEventListener("input", render);
 
   const dlg = document.getElementById("viewer"), frame = document.getElementById("viewer-frame");
-  grid.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-video]"); if (!b) return;
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-video]"); if (!b || !dlg.showModal) return;
+    e.preventDefault();
     frame.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(b.dataset.video) + "?autoplay=1&rel=0";
     document.getElementById("viewer-title").textContent = b.dataset.title;
     if (dlg.showModal) dlg.showModal(); else window.open("https://www.youtube.com/watch?v=" + b.dataset.video, "_blank");
